@@ -1,4 +1,5 @@
 import type { Question } from "@/domain/types";
+import { spreadAnswers } from "@/content/spread";
 
 // RPSC (RAS Prelims) style questions for Chapter 1.
 // Rules: ids never change or get reused; every option has a note; "pyq-theme"
@@ -13,7 +14,7 @@ const AR: Question["options"] = [
 
 const COUNT: Question["options"] = ["Only one", "Only two", "Only three", "All four"];
 
-export const questions: Question[] = [
+const raw: Question[] = [
   /* ------------------------------------------------ Pangaea and landmasses */
   {
     id: "rg1-q001",
@@ -867,3 +868,5 @@ export const questions: Question[] = [
     figure: { diagram: "gt-map", props: { highlight: "aravalli" } },
   },
 ];
+
+export const questions = spreadAnswers(raw, [AR, COUNT]);

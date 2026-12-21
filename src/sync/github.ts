@@ -105,20 +105,40 @@ export function githubStore(cfg: GitHubSettings, fetcher: typeof fetch = fetch.b
   };
 }
 
-/** Check settings before saving them: can we see the repo and write to it? */
-export async function checkRepo(cfg: GitHubSettings, fetcher: typeof fetch = fetch.bind(globalThis)) {
-  const res = await fetcher(`https://api.github.com/repos/${encodeURIComponent(cfg.owner)}/${encodeURIComponent(cfg.repo)}`, {
-    headers: { Accept: "application/vnd.github+json", Authorization: `Bearer ${cfg.token}` },
+interface RepoInfo {
+  name: string;
+  owner: { login: string };
+  private: boolean;
+  default_branch: string;
+  permissions?: { push?: boolean };
+}
+
+/**
+ * Token-only setup: ask GitHub which repositories this token can write to and pick
+ * the data repo. A fine-grained token made for one repository gives exactly one.
+ * If it reaches several, private ones win, then a name with "data" in it.
+ */
+export async function connectWithToken(
+  token: string,
+  fetcher: typeof fetch = fetch.bind(globalThis),
+): Promise<{ ok: true; message: string; settings: GitHubSettings } | { ok: false; message: string }> {
+  const res = await fetcher("https://api.github.com/user/repos?per_page=100&sort=updated", {
+    headers: { Accept: "application/vnd.github+json", Authorization: `Bearer ${token}` },
     cache: "no-store",
   }).catch(() => null);
   if (!res) return { ok: false, message: "No internet connection." };
-  if (res.status === 401) return { ok: false, message: "GitHub rejected this token." };
-  if (res.status === 404) return { ok: false, message: "Repository not found, or the token has no access to it." };
+  if (res.status === 401) return { ok: false, message: "GitHub rejected this token. Check it was copied fully and has not expired." };
   if (!res.ok) return { ok: false, message: `GitHub answered ${res.status}.` };
-  const repo = (await res.json()) as { private: boolean; permissions?: { push?: boolean } };
-  if (repo.permissions && !repo.permissions.push) return { ok: false, message: "The token can read but not write this repository." };
+  const all = ((await res.json()) as RepoInfo[]).filter((r) => r.permissions?.push !== false);
+  if (all.length === 0) return { ok: false, message: "This token cannot write to any repository. Give it Contents: Read and write on your data repo." };
+  let pick = all;
+  if (pick.length > 1 && pick.some((r) => r.private)) pick = pick.filter((r) => r.private);
+  if (pick.length > 1 && pick.some((r) => /data/i.test(r.name))) pick = pick.filter((r) => /data/i.test(r.name));
+  if (pick.length > 1) return { ok: false, message: `This token reaches ${pick.length} repositories. Make a token for only your private data repo.` };
+  const repo = pick[0]!;
   return {
     ok: true,
-    message: repo.private ? "Connected. The repository is private." : "Connected, but the repository is PUBLIC: anyone can see your results.",
+    settings: { owner: repo.owner.login, repo: repo.name, branch: repo.default_branch || "main", token },
+    message: repo.private ? "Connected. Your data repository is private." : "Connected, but that repository is PUBLIC: anyone can see your results.",
   };
 }

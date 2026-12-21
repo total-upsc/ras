@@ -1,7 +1,8 @@
 import type { Question } from "@/domain/types";
+import { spreadAnswers } from "@/content/spread";
 
 // RPSC (RAS Prelims) style questions for Chapter 3 - Physical divisions and the Thar.
-// Ids are permanent. Written with the right option first; `spread` below moves it to A-D
+// Ids are permanent. Written with the right option first; spreadAnswers moves it to A-D
 // (fixed lists such as Assertion-Reason keep their order).
 
 const AR: Question["options"] = [
@@ -857,19 +858,4 @@ const raw: Question[] = [
   },
 ];
 
-/** Move each right answer to a different letter (fixed option lists stay as they are). */
-function spread(qs: Question[]): Question[] {
-  return qs.map((q, i) => {
-    if (q.options === AR || q.options === COUNT) return q;
-    const k = (i * 3 + 1) % 4;
-    const options = [...q.options] as Question["options"];
-    const optionNotes = [...q.optionNotes] as Question["optionNotes"];
-    q.options.forEach((o, j) => {
-      options[(j + k) % 4] = o;
-      optionNotes[(j + k) % 4] = q.optionNotes[j]!;
-    });
-    return { ...q, options, optionNotes, answer: ((q.answer + k) % 4) as Question["answer"] };
-  });
-}
-
-export const questions = spread(raw);
+export const questions = spreadAnswers(raw, [AR, COUNT]);

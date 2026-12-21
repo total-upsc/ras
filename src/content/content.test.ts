@@ -4,6 +4,12 @@ import { DIAGRAM_IDS } from "@/features/diagrams/ids";
 
 // Guards every chapter, present and future: a broken question fails the build.
 describe.each(ALL_CHAPTERS.map((c) => [c.id, c] as const))("chapter %s", (_id, ch) => {
+  it("does not favour one answer letter", () => {
+    const count = [0, 0, 0, 0];
+    for (const q of ch.questions) count[q.answer]!++;
+    for (const n of count) expect(n / ch.questions.length).toBeLessThan(0.4);
+  });
+
   it("has unique question ids", () => {
     const ids = ch.questions.map((q) => q.id);
     expect(new Set(ids).size).toBe(ids.length);

@@ -1,8 +1,6 @@
 import { useState } from "react";
-import { checkRepo, type GitHubSettings } from "@/sync/github";
+import { connectWithToken } from "@/sync/github";
 import { clearLocal, setGitHub, syncNow, useStore } from "@/sync/store";
-
-const EMPTY: GitHubSettings = { owner: "", repo: "ras-prep-data", branch: "main", token: "" };
 
 export default function Settings() {
   const github = useStore((s) => s.github);
@@ -11,30 +9,19 @@ export default function Settings() {
   const counts = useStore(
     (s) => `${s.attempts.length} tests · ${Object.keys(s.progress.sections).length} sections · ${Object.keys(s.progress.cards).length} cards`,
   );
-  const [form, setForm] = useState<GitHubSettings>(github ?? EMPTY);
+  const [token, setToken] = useState("");
   const [check, setCheck] = useState<{ ok: boolean; message: string } | null>(null);
   const [busy, setBusy] = useState(false);
 
-  const field = (k: keyof GitHubSettings, label: string, type = "text", placeholder = "") => (
-    <label className="field">
-      <span>{label}</span>
-      <input
-        type={type}
-        value={form[k]}
-        placeholder={placeholder}
-        autoComplete="off"
-        spellCheck={false}
-        onChange={(e) => setForm({ ...form, [k]: e.target.value.trim() })}
-      />
-    </label>
-  );
-
   const connect = async () => {
     setBusy(true);
-    const res = await checkRepo(form);
+    const res = await connectWithToken(token);
     setCheck(res);
     setBusy(false);
-    if (res.ok) setGitHub(form);
+    if (res.ok) {
+      setGitHub(res.settings);
+      setToken("");
+    }
   };
 
   return (
@@ -70,24 +57,31 @@ export default function Settings() {
         <h3>Connect</h3>
         <ol className="muted" style={{ margin: 0, paddingLeft: 20 }}>
           <li>
-            On GitHub, create a new <strong>private</strong> repository, e.g. <code>ras-prep-data</code>, ticking "Add a README" so it is not empty.
+            On GitHub, create a <strong>private</strong> repository for your data (any name, e.g. <code>ras-prep-data</code>), ticking "Add a README" so it is
+            not empty.
           </li>
           <li>
             Settings → Developer settings → Personal access tokens → <strong>Fine-grained tokens</strong> → Generate. Repository access:{" "}
             <em>Only select repositories</em> → that repo. Permissions: <strong>Contents: Read and write</strong>. Nothing else.
           </li>
-          <li>Paste it below on each device once. The token stays in this browser only; it is never put in the code.</li>
+          <li>Paste the token below on each device once. The app finds the repository by itself. The token stays in this browser only.</li>
         </ol>
-        <div className="grid grid-2">
-          {field("owner", "GitHub username", "text", "your-username")}
-          {field("repo", "Repository")}
-          {field("branch", "Branch")}
-          {field("token", "Fine-grained token", "password", "github_pat_…")}
-        </div>
+        <label className="field">
+          <span>Fine-grained token</span>
+          <input
+            type="password"
+            value={token}
+            placeholder="github_pat_…"
+            autoComplete="off"
+            spellCheck={false}
+            onChange={(e) => setToken(e.target.value.trim())}
+            onKeyDown={(e) => e.key === "Enter" && token && !busy && void connect()}
+          />
+        </label>
         {check && <div style={{ color: check.ok ? "var(--good)" : "var(--bad)" }}>{check.message}</div>}
         <div className="row">
-          <button type="button" className="btn primary" disabled={busy || !form.owner || !form.repo || !form.token} onClick={() => void connect()}>
-            {busy ? "Checking…" : github ? "Save & reconnect" : "Connect & sync"}
+          <button type="button" className="btn primary" disabled={busy || !token} onClick={() => void connect()}>
+            {busy ? "Checking…" : github ? "Replace token" : "Connect & sync"}
           </button>
           {github && (
             <button
@@ -96,7 +90,7 @@ export default function Settings() {
               onClick={() => {
                 if (confirm("Disconnect this device? Your data stays on GitHub and in this browser.")) {
                   setGitHub(null);
-                  setForm(EMPTY);
+                  setCheck(null);
                 }
               }}
             >

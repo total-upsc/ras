@@ -1,4 +1,5 @@
 import type { Question } from "@/domain/types";
+import { spreadAnswers } from "@/content/spread";
 
 // RPSC (RAS Prelims) style questions for Chapter 2 - Location and extent.
 // Ids are permanent. "pyq-theme" = a theme repeatedly asked in RAS papers (wording is ours).
@@ -11,7 +12,7 @@ const AR: Question["options"] = [
 ];
 const COUNT: Question["options"] = ["Only one", "Only two", "Only three", "All four"];
 
-export const questions: Question[] = [
+const raw: Question[] = [
   /* ------------------------------------------------------------ extent */
   {
     id: "rg2-q001",
@@ -825,3 +826,5 @@ export const questions: Question[] = [
     optionNotes: ["Three, not one.", "Three, not two.", "Correct.", "Udaipur was not million-plus."],
   },
 ];
+
+export const questions = spreadAnswers(raw, [AR, COUNT]);

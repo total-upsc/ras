@@ -29,7 +29,7 @@ Results are saved in the browser first (works offline) and synced to a **separat
 2. GitHub **Settings → Developer settings → Personal access tokens → Fine-grained tokens → Generate new token**.
    - Repository access: *Only select repositories* → `ras-prep-data`.
    - Permissions: **Contents → Read and write**. Nothing else.
-3. In the app open **Settings** (the sync dot, top right), enter username, repository and token, then **Connect & sync**. Do this once on each device.
+3. In the app open **Settings** (the sync dot, top right), paste only the token, then **Connect & sync** - the app finds the repository itself. Do this once on each device.
 
 The token is kept only in that browser's storage. Data layout in the private repo:
 

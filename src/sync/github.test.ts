@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { ConflictError, githubStore } from "./github";
+import { ConflictError, connectWithToken, githubStore } from "./github";
 
 /** Minimal stand-in for the GitHub contents API (GET / PUT with sha check / dir listing). */
 function fakeGitHub() {
@@ -51,5 +51,30 @@ describe("github contents client", () => {
     const gh = fakeGitHub();
     const store = githubStore({ ...cfg, token: "nope" }, gh.fetcher);
     await expect(store.read("p.json")).rejects.toThrow(/Token rejected/);
+  });
+});
+
+describe("connectWithToken", () => {
+  const repo = (name: string, priv: boolean, push = true) => ({ name, owner: { login: "me" }, private: priv, default_branch: "main", permissions: { push } });
+  const reply = (status: number, body: unknown) => (async () => new Response(JSON.stringify(body), { status })) as unknown as typeof fetch;
+
+  it("uses the one repository the token can write to", async () => {
+    const res = await connectWithToken("t", reply(200, [repo("ras-prep-data", true)]));
+    expect(res.ok && res.settings).toEqual({ owner: "me", repo: "ras-prep-data", branch: "main", token: "t" });
+  });
+
+  it("prefers the private data repo when the token reaches several", async () => {
+    const res = await connectWithToken("t", reply(200, [repo("ras", false), repo("notes", true), repo("my-data", true), repo("x", true, false)]));
+    expect(res.ok && res.settings.repo).toBe("my-data");
+  });
+
+  it("refuses when it cannot tell which repo to use", async () => {
+    const res = await connectWithToken("t", reply(200, [repo("a", true), repo("b", true)]));
+    expect(res.ok).toBe(false);
+  });
+
+  it("explains a rejected token", async () => {
+    const res = await connectWithToken("bad", reply(401, {}));
+    expect(res).toMatchObject({ ok: false, message: expect.stringContaining("rejected") });
   });
 });
