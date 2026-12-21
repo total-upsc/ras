@@ -1,0 +1,119 @@
+// Core content and progress types. Everything a chapter needs is plain data,
+// so a new chapter is a new folder under src/content plus one registry line.
+
+/* ------------------------------------------------------------------ content */
+
+export interface Subject {
+  id: string; // "raj-geo"
+  title: string; // "Rajasthan Geography"
+  short: string; // "Raj Geo"
+  chapters: Chapter[];
+}
+
+export interface Chapter {
+  id: string; // "raj-geo/ch01" — globally unique, used in saved results
+  number: number;
+  title: string;
+  /** one-line hook shown on the chapter card */
+  summary: string;
+  lectures?: string; // "F6 Lec 2"
+  sections: Section[];
+  flashcards: Flashcard[];
+  questions: Question[];
+  /** concept id -> readable name, used by results ("weak areas") */
+  concepts: Record<string, string>;
+}
+
+export interface Section {
+  id: string; // unique inside the chapter
+  title: string;
+  blocks: Block[];
+}
+
+export type Block =
+  | { type: "text"; text: string }
+  | { type: "points"; title?: string; items: string[] }
+  | { type: "callout"; tone: "key" | "trap" | "fix" | "update"; title: string; text: string }
+  | { type: "mnemonic"; title: string; text: string; expand: string[] }
+  | { type: "table"; title?: string; head: string[]; rows: string[][] }
+  | { type: "diagram"; diagram: DiagramId; caption?: string; props?: Record<string, unknown> };
+
+/** Every interactive diagram has an id; see src/features/diagrams/registry.ts */
+export type DiagramId = "earth-share" | "drift" | "geosyncline" | "gt-map" | "age-ladder" | "profile" | "volcano" | "saraswati" | "inland-river";
+
+export interface Flashcard {
+  id: string;
+  front: string;
+  back: string;
+}
+
+/* ---------------------------------------------------------------- questions */
+
+/** The shape of the question, as RPSC frames it. */
+export type QuestionKind =
+  | "direct" // plain fact
+  | "statements" // "Which of the statements is/are correct?"
+  | "how-many" // "How many of the above are correct?"
+  | "assertion" // Assertion (A) and Reason (R)
+  | "match" // List-I / List-II
+  | "order" // chronological / spatial sequence
+  | "not" // "Which is NOT / incorrectly matched?"
+  | "odd" // odd one out
+  | "map" // direction / location thinking
+  | "applied"; // indirect: apply the idea to a new situation
+
+/** The kind of thinking the question checks. Results are broken down by this. */
+export type Skill = "recall" | "concept" | "elimination" | "spatial" | "chronology" | "indirect";
+
+export interface Question {
+  id: string; // "rg1-q001" — never reuse an id, results point at it
+  kind: QuestionKind;
+  skill: Skill;
+  difficulty: 1 | 2 | 3;
+  /** concept id (keys of Chapter.concepts) */
+  concept: string;
+  stem: string;
+  /** numbered statements, list pairs or items shown under the stem */
+  statements?: string[];
+  list?: { left: string[]; right: string[]; leftTitle?: string; rightTitle?: string };
+  options: [string, string, string, string];
+  answer: 0 | 1 | 2 | 3;
+  /** why the right option is right */
+  explanation: string;
+  /** one note per option: why it is right or wrong */
+  optionNotes: [string, string, string, string];
+  /** picture shown with the explanation */
+  figure?: { diagram: DiagramId; props?: Record<string, unknown>; caption?: string };
+  /** "pyq" only when the theme is known to come from a past RAS Prelims paper */
+  source?: "pyq-theme" | "concept";
+}
+
+/* -------------------------------------------------------------------- saved */
+
+export type Choice = 0 | 1 | 2 | 3 | null; // null = left / option E
+
+export interface Response {
+  questionId: string;
+  chosen: Choice;
+  /** answer key at the time of the attempt, so old results stay correct if a question is edited */
+  answer: 0 | 1 | 2 | 3;
+  timeMs: number;
+}
+
+export interface Attempt {
+  id: string; // random, unique across devices
+  chapterIds: string[];
+  title: string;
+  mode: "exam" | "practice";
+  startedAt: string; // ISO
+  finishedAt: string; // ISO
+  device: string;
+  responses: Response[];
+}
+
+export interface Progress {
+  /** sectionKey ("raj-geo/ch01#pangaea") -> ISO time learned (null = un-marked) */
+  sections: Record<string, { done: boolean; at: string }>;
+  /** flashcard key -> Leitner box 0..4 */
+  cards: Record<string, { box: number; at: string }>;
+}

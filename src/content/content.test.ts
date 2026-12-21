@@ -1,0 +1,39 @@
+import { describe, expect, it } from "vitest";
+import { ALL_CHAPTERS } from "./index";
+import { DIAGRAM_IDS } from "@/features/diagrams/ids";
+
+// Guards every chapter, present and future: a broken question fails the build.
+describe.each(ALL_CHAPTERS.map((c) => [c.id, c] as const))("chapter %s", (_id, ch) => {
+  it("has unique question ids", () => {
+    const ids = ch.questions.map((q) => q.id);
+    expect(new Set(ids).size).toBe(ids.length);
+  });
+
+  it.each(ch.questions.map((q) => [q.id, q] as const))("%s is well formed", (_qid, q) => {
+    expect(q.options).toHaveLength(4);
+    expect(new Set(q.options).size).toBe(4);
+    expect(q.optionNotes).toHaveLength(4);
+    expect([0, 1, 2, 3]).toContain(q.answer);
+    expect(q.explanation.length).toBeGreaterThan(10);
+    expect(Object.keys(ch.concepts)).toContain(q.concept);
+    if (q.kind === "statements" || q.kind === "how-many" || q.kind === "order") expect(q.statements?.length).toBeGreaterThan(1);
+    if (q.kind === "match") expect(q.list).toBeDefined();
+    if (q.figure) expect(DIAGRAM_IDS).toContain(q.figure.diagram);
+  });
+
+  it("only uses known diagrams in its lessons", () => {
+    for (const s of ch.sections) for (const b of s.blocks) if (b.type === "diagram") expect(DIAGRAM_IDS).toContain(b.diagram);
+  });
+
+  it("has unique section and flashcard ids", () => {
+    expect(new Set(ch.sections.map((s) => s.id)).size).toBe(ch.sections.length);
+    expect(new Set(ch.flashcards.map((c) => c.id)).size).toBe(ch.flashcards.length);
+  });
+});
+
+describe("question ids", () => {
+  it("are unique across all chapters", () => {
+    const ids = ALL_CHAPTERS.flatMap((c) => c.questions.map((q) => q.id));
+    expect(new Set(ids).size).toBe(ids.length);
+  });
+});
