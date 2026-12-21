@@ -48,8 +48,8 @@ export function BlockView({ block }: { block: Block }) {
             <table className="data">
               <thead>
                 <tr>
-                  {block.head.map((h) => (
-                    <th key={h}>{h}</th>
+                  {block.head.map((h, i) => (
+                    <th key={i}>{h}</th>
                   ))}
                 </tr>
               </thead>

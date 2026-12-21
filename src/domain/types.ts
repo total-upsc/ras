@@ -39,7 +39,23 @@ export type Block =
   | { type: "diagram"; diagram: DiagramId; caption?: string; props?: Record<string, unknown> };
 
 /** Every interactive diagram has an id; see src/features/diagrams/registry.ts */
-export type DiagramId = "earth-share" | "drift" | "geosyncline" | "gt-map" | "age-ladder" | "profile" | "volcano" | "saraswati" | "inland-river";
+export type DiagramId =
+  | "earth-share"
+  | "drift"
+  | "geosyncline"
+  | "gt-map"
+  | "age-ladder"
+  | "profile"
+  | "volcano"
+  | "saraswati"
+  | "inland-river"
+  | "extent-map"
+  | "globe-lines"
+  | "orbit"
+  | "time-calc"
+  | "area-compare"
+  | "district-shapes"
+  | "border-map";
 
 export interface Flashcard {
   id: string;
