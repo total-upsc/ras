@@ -1,0 +1,241 @@
+{
+ "version": 1,
+ "attempts": [
+  {
+   "id": "89003909-23f0-4eaf-9e50-3e02ed23e5d4",
+   "chapterIds": [
+    "raj-geo/ch01"
+   ],
+   "title": "Ch 1 · Exam",
+   "mode": "exam",
+   "startedAt": "2026-12-21T10:48:44.147Z",
+   "finishedAt": "2026-12-21T10:51:35.407Z",
+   "device": "Windows-4soa",
+   "responses": [
+    {
+     "questionId": "rg1-q010",
+     "chosen": 0,
+     "answer": 0,
+     "timeMs": 13268
+    },
+    {
+     "questionId": "rg1-q018",
+     "chosen": 1,
+     "answer": 1,
+     "timeMs": 24548
+    },
+    {
+     "questionId": "rg1-q037",
+     "chosen": 3,
+     "answer": 3,
+     "timeMs": 26950
+    },
+    {
+     "questionId": "rg1-q025",
+     "chosen": 0,
+     "answer": 0,
+     "timeMs": 15290
+    },
+    {
+     "questionId": "rg1-q043",
+     "chosen": 0,
+     "answer": 0,
+     "timeMs": 10453
+    },
+    {
+     "questionId": "rg1-q045",
+     "chosen": 0,
+     "answer": 0,
+     "timeMs": 13564
+    },
+    {
+     "questionId": "rg1-q002",
+     "chosen": 1,
+     "answer": 1,
+     "timeMs": 11381
+    },
+    {
+     "questionId": "rg1-q044",
+     "chosen": 1,
+     "answer": 1,
+     "timeMs": 10377
+    },
+    {
+     "questionId": "rg1-q012",
+     "chosen": 0,
+     "answer": 0,
+     "timeMs": 12440
+    },
+    {
+     "questionId": "rg1-q035",
+     "chosen": 0,
+     "answer": 0,
+     "timeMs": 32988
+    }
+   ]
+  },
+  {
+   "id": "3a732985-f784-446c-bacc-1ea6d0e8a111",
+   "chapterIds": [
+    "raj-geo/ch02"
+   ],
+   "title": "Ch 2 · Exam",
+   "mode": "exam",
+   "startedAt": "2026-12-21T15:22:51.867Z",
+   "finishedAt": "2026-12-21T15:33:29.633Z",
+   "device": "Windows-4soa",
+   "responses": [
+    {
+     "questionId": "rg2-q014",
+     "chosen": 0,
+     "answer": 0,
+     "timeMs": 15639
+    },
+    {
+     "questionId": "rg2-q052",
+     "chosen": 0,
+     "answer": 0,
+     "timeMs": 4605
+    },
+    {
+     "questionId": "rg2-q038",
+     "chosen": 1,
+     "answer": 0,
+     "timeMs": 138714
+    },
+    {
+     "questionId": "rg2-q010",
+     "chosen": 1,
+     "answer": 1,
+     "timeMs": 13562
+    },
+    {
+     "questionId": "rg2-q023",
+     "chosen": 0,
+     "answer": 0,
+     "timeMs": 9511
+    },
+    {
+     "questionId": "rg2-q051",
+     "chosen": 0,
+     "answer": 0,
+     "timeMs": 21612
+    },
+    {
+     "questionId": "rg2-q015",
+     "chosen": 0,
+     "answer": 0,
+     "timeMs": 58561
+    },
+    {
+     "questionId": "rg2-q048",
+     "chosen": 0,
+     "answer": 0,
+     "timeMs": 12750
+    },
+    {
+     "questionId": "rg2-q026",
+     "chosen": 2,
+     "answer": 0,
+     "timeMs": 38874
+    },
+    {
+     "questionId": "rg2-q030",
+     "chosen": 3,
+     "answer": 0,
+     "timeMs": 24692
+    },
+    {
+     "questionId": "rg2-q016",
+     "chosen": 0,
+     "answer": 0,
+     "timeMs": 14364
+    },
+    {
+     "questionId": "rg2-q046",
+     "chosen": 0,
+     "answer": 0,
+     "timeMs": 61237
+    },
+    {
+     "questionId": "rg2-q053",
+     "chosen": 2,
+     "answer": 2,
+     "timeMs": 19270
+    },
+    {
+     "questionId": "rg2-q029",
+     "chosen": 0,
+     "answer": 0,
+     "timeMs": 10369
+    },
+    {
+     "questionId": "rg2-q027",
+     "chosen": 0,
+     "answer": 0,
+     "timeMs": 10438
+    },
+    {
+     "questionId": "rg2-q018",
+     "chosen": 0,
+     "answer": 0,
+     "timeMs": 8047
+    },
+    {
+     "questionId": "rg2-q012",
+     "chosen": 0,
+     "answer": 2,
+     "timeMs": 11713
+    },
+    {
+     "questionId": "rg2-q043",
+     "chosen": 3,
+     "answer": 3,
+     "timeMs": 43869
+    },
+    {
+     "questionId": "rg2-q002",
+     "chosen": 0,
+     "answer": 0,
+     "timeMs": 7887
+    },
+    {
+     "questionId": "rg2-q039",
+     "chosen": 0,
+     "answer": 0,
+     "timeMs": 54802
+    },
+    {
+     "questionId": "rg2-q028",
+     "chosen": 0,
+     "answer": 0,
+     "timeMs": 18922
+    },
+    {
+     "questionId": "rg2-q020",
+     "chosen": 3,
+     "answer": 3,
+     "timeMs": 14825
+    },
+    {
+     "questionId": "rg2-q019",
+     "chosen": 0,
+     "answer": 0,
+     "timeMs": 10936
+    },
+    {
+     "questionId": "rg2-q031",
+     "chosen": 0,
+     "answer": 0,
+     "timeMs": 5508
+    },
+    {
+     "questionId": "rg2-q022",
+     "chosen": 0,
+     "answer": 0,
+     "timeMs": 7057
+    }
+   ]
+  }
+ ]
+}
