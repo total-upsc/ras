@@ -18,4 +18,9 @@ export const DIAGRAM_IDS: DiagramId[] = [
   "area-compare",
   "district-shapes",
   "border-map",
+  "divisions-map",
+  "relief-profile",
+  "dune-types",
+  "desert-section",
+  "desert-places",
 ];

@@ -1,6 +1,11 @@
 import type { ComponentType } from "react";
 import type { DiagramId } from "@/domain/types";
 import AgeLadder from "./AgeLadder";
+import DivisionsMap from "./DivisionsMap";
+import ReliefProfile from "./ReliefProfile";
+import DuneTypes from "./DuneTypes";
+import DesertSection from "./DesertSection";
+import DesertPlaces from "./DesertPlaces";
 import AreaCompare from "./AreaCompare";
 import BorderMap from "./BorderMap";
 import DistrictShapes from "./DistrictShapes";
@@ -31,6 +36,11 @@ const REGISTRY: Record<DiagramId, ComponentType<DiagramProps>> = {
   "inland-river": InlandRiver,
   "area-compare": AreaCompare,
   "border-map": BorderMap,
+  "divisions-map": DivisionsMap,
+  "relief-profile": ReliefProfile,
+  "dune-types": DuneTypes,
+  "desert-section": DesertSection,
+  "desert-places": DesertPlaces,
   "district-shapes": DistrictShapes,
   "extent-map": ExtentMap,
   "globe-lines": GlobeLines,

@@ -55,7 +55,12 @@ export type DiagramId =
   | "time-calc"
   | "area-compare"
   | "district-shapes"
-  | "border-map";
+  | "border-map"
+  | "divisions-map"
+  | "relief-profile"
+  | "dune-types"
+  | "desert-section"
+  | "desert-places";
 
 export interface Flashcard {
   id: string;
