@@ -7,6 +7,15 @@ import MagmaForms from "./MagmaForms";
 import PlainsMap from "./PlainsMap";
 import Gully from "./Gully";
 import HadotiMap from "./HadotiMap";
+import ClimateLab from "./ClimateLab";
+import ElNino from "./ElNino";
+import ClimateZones from "./ClimateZones";
+import CodeDecoder from "./CodeDecoder";
+import SeasonWheel from "./SeasonWheel";
+import SunPath from "./SunPath";
+import HotWinds from "./HotWinds";
+import MonsoonMap from "./MonsoonMap";
+import RainMap from "./RainMap";
 import AgeLadder from "./AgeLadder";
 import DivisionsMap from "./DivisionsMap";
 import ReliefProfile from "./ReliefProfile";
@@ -55,6 +64,15 @@ const REGISTRY: Record<DiagramId, ComponentType<DiagramProps>> = {
   "plains-map": PlainsMap,
   gully: Gully,
   "hadoti-map": HadotiMap,
+  "climate-lab": ClimateLab,
+  "el-nino": ElNino,
+  "climate-zones": ClimateZones,
+  "code-decoder": CodeDecoder,
+  "season-wheel": SeasonWheel,
+  "sun-path": SunPath,
+  "hot-winds": HotWinds,
+  "monsoon-map": MonsoonMap,
+  "rain-map": RainMap,
   "district-shapes": DistrictShapes,
   "extent-map": ExtentMap,
   "globe-lines": GlobeLines,

@@ -77,12 +77,15 @@ export function PhoneLabel(p: { x: number; y: number; text: string; left: number
   );
 }
 
-/** Phone only: the names under the map. Tap one to find it on the map. */
-export function PickChips<T extends string>(p: { items: [T, string][]; value: T | null; onPick: (v: T | null) => void }) {
+/** The names under a map, with an optional colour key. Tap one to find it on the map. */
+export function PickChips<T extends string>(p: { items: [T, string][]; value: T | null; onPick: (v: T | null) => void; colors?: string[] }) {
   return (
     <div className="row" style={{ gap: 6, marginTop: 8 }}>
-      {p.items.map(([v, text]) => (
+      {p.items.map(([v, text], i) => (
         <button key={v} type="button" className="chip" aria-pressed={p.value === v} onClick={() => p.onPick(p.value === v ? null : v)}>
+          {p.colors && (
+            <span aria-hidden style={{ width: 10, height: 10, borderRadius: 3, background: p.colors[i], display: "inline-block", marginRight: 6 }} />
+          )}
           {text}
         </button>
       ))}

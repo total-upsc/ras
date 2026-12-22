@@ -3,11 +3,12 @@ import { ch01 } from "./ch01-origin";
 import { ch02 } from "./ch02-location";
 import { ch03 } from "./ch03-desert";
 import { ch04 } from "./ch04-aravalli";
+import { ch05 } from "./ch05-climate";
 
 // Add the next chapter here (folder ch02-..., same shape as ch01-origin).
 export const rajGeo: Subject = {
   id: "raj-geo",
   title: "Rajasthan Geography",
   short: "Raj Geo",
-  chapters: [ch01, ch02, ch03, ch04],
+  chapters: [ch01, ch02, ch03, ch04, ch05],
 };

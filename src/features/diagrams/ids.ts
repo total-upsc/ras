@@ -30,4 +30,13 @@ export const DIAGRAM_IDS: DiagramId[] = [
   "plains-map",
   "gully",
   "hadoti-map",
+  "climate-lab",
+  "el-nino",
+  "climate-zones",
+  "code-decoder",
+  "season-wheel",
+  "sun-path",
+  "hot-winds",
+  "monsoon-map",
+  "rain-map",
 ];

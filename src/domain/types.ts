@@ -67,7 +67,16 @@ export type DiagramId =
   | "magma-forms"
   | "plains-map"
   | "gully"
-  | "hadoti-map";
+  | "hadoti-map"
+  | "climate-lab"
+  | "el-nino"
+  | "climate-zones"
+  | "code-decoder"
+  | "season-wheel"
+  | "sun-path"
+  | "hot-winds"
+  | "monsoon-map"
+  | "rain-map";
 
 export interface Flashcard {
   id: string;
