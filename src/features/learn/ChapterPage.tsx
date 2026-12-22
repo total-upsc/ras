@@ -1,16 +1,29 @@
 import { useEffect, useState } from "react";
 import { Link, Navigate, useParams } from "react-router-dom";
+import type { Block } from "@/domain/types";
 import { chapterById, unslug, slug } from "@/content";
 import { markSection, useStore } from "@/sync/store";
 import { BlockView } from "./Blocks";
 import { Flashcards } from "./Flashcards";
+import { SectionCheck } from "./SectionCheck";
 import { chapterProgress, sectionKey } from "./progress";
+
+type Mode = "read" | "recall" | "quick";
+const MODES: [Mode, string, string][] = [
+  ["read", "Lesson", "Full lesson with diagrams. Tap 'Check yourself' under a section for 5 quick questions."],
+  ["recall", "Recall", "Key words, numbers and table answers are covered. Say it first, then tap to check."],
+  ["quick", "Quick notes", "Only the key boxes, memory tricks and tables, for fast revision."],
+];
+/** What stays in the quick notes: no long text and no diagrams. */
+const inQuickNotes = (b: Block) => b.type === "callout" || b.type === "mnemonic" || b.type === "table";
 
 export default function ChapterPage() {
   const { chapter: param = "" } = useParams();
   const ch = chapterById(unslug(param));
   const progress = useStore((s) => s.progress);
   const [active, setActive] = useState<string>(ch?.sections[0]?.id ?? "");
+
+  const [mode, setMode] = useState<Mode>("read");
 
   // highlight the section in view in the side list
   useEffect(() => {
@@ -77,6 +90,16 @@ export default function ChapterPage() {
           </div>
           <h1>{ch.title}</h1>
           <p className="muted">{ch.summary}</p>
+          <div className="seg" role="group" aria-label="How to study">
+            {MODES.map(([id, label]) => (
+              <button key={id} type="button" aria-pressed={mode === id} onClick={() => setMode(id)}>
+                {label}
+              </button>
+            ))}
+          </div>
+          <p className="faint" style={{ margin: "8px 0 0" }}>
+            {MODES.find(([id]) => id === mode)![2]}
+          </p>
         </header>
 
         {ch.sections.map((s, i) => {
@@ -90,9 +113,8 @@ export default function ChapterPage() {
                 </span>
               </div>
               <h2 style={{ marginTop: -6 }}>{s.title}</h2>
-              {s.blocks.map((b, j) => (
-                <BlockView key={j} block={b} />
-              ))}
+              {s.blocks.map((b, j) => (mode !== "quick" || inQuickNotes(b) ? <BlockView key={`${mode}-${j}`} block={b} recall={mode === "recall"} /> : null))}
+              <SectionCheck section={s} />
               <div className="row" style={{ justifyContent: "flex-end" }}>
                 <button type="button" className={`btn${done ? "" : " primary"}`} onClick={() => markSection(key, !done)}>
                   {done ? "✓ Learned (undo)" : "Mark as learned"}

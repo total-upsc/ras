@@ -60,7 +60,14 @@ export type DiagramId =
   | "relief-profile"
   | "dune-types"
   | "desert-section"
-  | "desert-places";
+  | "desert-places"
+  | "aravalli-map"
+  | "peak-chart"
+  | "fold-wear"
+  | "magma-forms"
+  | "plains-map"
+  | "gully"
+  | "hadoti-map";
 
 export interface Flashcard {
   id: string;

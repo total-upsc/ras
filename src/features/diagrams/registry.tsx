@@ -1,5 +1,12 @@
 import type { ComponentType } from "react";
 import type { DiagramId } from "@/domain/types";
+import AravalliMap from "./AravalliMap";
+import PeakChart from "./PeakChart";
+import FoldWear from "./FoldWear";
+import MagmaForms from "./MagmaForms";
+import PlainsMap from "./PlainsMap";
+import Gully from "./Gully";
+import HadotiMap from "./HadotiMap";
 import AgeLadder from "./AgeLadder";
 import DivisionsMap from "./DivisionsMap";
 import ReliefProfile from "./ReliefProfile";
@@ -41,6 +48,13 @@ const REGISTRY: Record<DiagramId, ComponentType<DiagramProps>> = {
   "dune-types": DuneTypes,
   "desert-section": DesertSection,
   "desert-places": DesertPlaces,
+  "aravalli-map": AravalliMap,
+  "peak-chart": PeakChart,
+  "fold-wear": FoldWear,
+  "magma-forms": MagmaForms,
+  "plains-map": PlainsMap,
+  gully: Gully,
+  "hadoti-map": HadotiMap,
   "district-shapes": DistrictShapes,
   "extent-map": ExtentMap,
   "globe-lines": GlobeLines,

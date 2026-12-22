@@ -23,4 +23,11 @@ export const DIAGRAM_IDS: DiagramId[] = [
   "dune-types",
   "desert-section",
   "desert-places",
+  "aravalli-map",
+  "peak-chart",
+  "fold-wear",
+  "magma-forms",
+  "plains-map",
+  "gully",
+  "hadoti-map",
 ];

@@ -1,6 +1,7 @@
 import { useState } from "react";
 import type { Block } from "@/domain/types";
 import { Diagram } from "@/features/diagrams/registry";
+import { Cover, RecallText } from "./Recall";
 
 const TONE = {
   key: { label: "Key", cls: "info" },
@@ -9,10 +10,12 @@ const TONE = {
   update: { label: "Update", cls: "good" },
 } as const;
 
-export function BlockView({ block }: { block: Block }) {
+/** One block of a lesson. With `recall` on, its key words, numbers and table cells are covered. */
+export function BlockView({ block, recall = false }: { block: Block; recall?: boolean }) {
+  const show = (t: string) => (recall ? <RecallText text={t} /> : t);
   switch (block.type) {
     case "text":
-      return <p>{block.text}</p>;
+      return <p>{show(block.text)}</p>;
     case "points":
       return (
         <div>
@@ -20,7 +23,7 @@ export function BlockView({ block }: { block: Block }) {
           <ul style={{ margin: 0, paddingLeft: 20 }}>
             {block.items.map((t) => (
               <li key={t} style={{ marginBottom: 4 }}>
-                {t}
+                {show(t)}
               </li>
             ))}
           </ul>
@@ -34,12 +37,12 @@ export function BlockView({ block }: { block: Block }) {
             <span className={`chip ${t.cls}`}>{t.label}</span>
             <strong>{block.title}</strong>
           </div>
-          <div>{block.text}</div>
+          <div>{show(block.text)}</div>
         </aside>
       );
     }
     case "mnemonic":
-      return <Mnemonic block={block} />;
+      return <Mnemonic block={block} recall={recall} />;
     case "table":
       return (
         <div>
@@ -58,7 +61,7 @@ export function BlockView({ block }: { block: Block }) {
                   <tr key={i}>
                     {r.map((c, j) => (
                       <td key={j} style={j === 0 ? { fontWeight: 600 } : undefined}>
-                        {c}
+                        {recall && j > 0 && c.length > 1 ? <Cover text={c} /> : c}
                       </td>
                     ))}
                   </tr>
@@ -82,7 +85,7 @@ export function BlockView({ block }: { block: Block }) {
   }
 }
 
-function Mnemonic({ block }: { block: Extract<Block, { type: "mnemonic" }> }) {
+function Mnemonic({ block, recall }: { block: Extract<Block, { type: "mnemonic" }>; recall: boolean }) {
   const [open, setOpen] = useState(false);
   return (
     <button
@@ -100,7 +103,7 @@ function Mnemonic({ block }: { block: Extract<Block, { type: "mnemonic" }> }) {
         <span className="spacer" />
         <span className="faint">{open ? "hide" : "tap to open"}</span>
       </div>
-      <div style={{ marginTop: 6 }}>{block.text}</div>
+      {(open || !recall) && <div style={{ marginTop: 6 }}>{block.text}</div>}
       {open && (
         <ul style={{ margin: "8px 0 0", paddingLeft: 20 }}>
           {block.expand.map((t) => (

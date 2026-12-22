@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import { useSyncExternalStore, type ReactNode } from "react";
 
 export interface DiagramProps {
   /** per-use options from the content (e.g. which layer to open on) */
@@ -48,6 +48,45 @@ export function Compass({ x, y, size = 22 }: { x: number; y: number; size?: numb
         N
       </text>
     </g>
+  );
+}
+
+const PHONE = "(max-width: 640px)";
+const watchPhone = (cb: () => void) => {
+  const m = window.matchMedia(PHONE);
+  m.addEventListener("change", cb);
+  return () => m.removeEventListener("change", cb);
+};
+/** True on phone-width screens, where a map cannot show every name at a readable size. */
+export const usePhone = () =>
+  useSyncExternalStore(
+    watchPhone,
+    () => window.matchMedia(PHONE).matches,
+    () => false,
+  );
+
+/** One big label for the chosen place on a phone map, kept inside the picture. */
+export function PhoneLabel(p: { x: number; y: number; text: string; left: number; right: number }) {
+  const size = ((p.right - p.left) / 310) * 12;
+  const half = (p.text.length * size * 0.6) / 2;
+  const x = Math.max(p.left + half, Math.min(p.right - half, p.x));
+  return (
+    <text x={x} y={p.y - size * 0.8} textAnchor="middle" className="svg-label" pointerEvents="none" style={{ fontSize: size, strokeWidth: size / 4 }}>
+      {p.text}
+    </text>
+  );
+}
+
+/** Phone only: the names under the map. Tap one to find it on the map. */
+export function PickChips<T extends string>(p: { items: [T, string][]; value: T | null; onPick: (v: T | null) => void }) {
+  return (
+    <div className="row" style={{ gap: 6, marginTop: 8 }}>
+      {p.items.map(([v, text]) => (
+        <button key={v} type="button" className="chip" aria-pressed={p.value === v} onClick={() => p.onPick(p.value === v ? null : v)}>
+          {text}
+        </button>
+      ))}
+    </div>
   );
 }
 

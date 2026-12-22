@@ -23,6 +23,7 @@ describe.each(ALL_CHAPTERS.map((c) => [c.id, c] as const))("chapter %s", (_id, c
     expect(q.explanation.length).toBeGreaterThan(10);
     expect(Object.keys(ch.concepts)).toContain(q.concept);
     if (q.kind === "statements" || q.kind === "how-many" || q.kind === "order") expect(q.statements?.length).toBeGreaterThan(1);
+    if (q.kind === "assertion") expect(q.stem).toMatch(/^Assertion \(A\): .+\nReason \(R\): .+/);
     if (q.kind === "match") expect(q.list).toBeDefined();
     if (q.figure) expect(DIAGRAM_IDS).toContain(q.figure.diagram);
   });
