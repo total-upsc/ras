@@ -1,6 +1,9 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { useNavigate, useSearchParams } from "react-router-dom";
 import { connectWithToken } from "@/sync/github";
+import { linkToken } from "@/sync/link";
 import { clearLocal, setGitHub, syncNow, useStore } from "@/sync/store";
+import { ConnectPhone } from "./ConnectPhone";
 
 export default function Settings() {
   const github = useStore((s) => s.github);
@@ -13,14 +16,25 @@ export default function Settings() {
   const [check, setCheck] = useState<{ ok: boolean; message: string } | null>(null);
   const [busy, setBusy] = useState(false);
 
-  const connect = async () => {
+  // Opened from a scanned QR code: take the token and wipe it from the address at once.
+  const [params] = useSearchParams();
+  const navigate = useNavigate();
+  const [scanned, setScanned] = useState<string | null>(null);
+  useEffect(() => {
+    if (!params.has("connect")) return;
+    setScanned(linkToken(params));
+    navigate("/settings", { replace: true });
+  }, [params, navigate]);
+
+  const connect = async (value: string) => {
     setBusy(true);
-    const res = await connectWithToken(token);
+    const res = await connectWithToken(value);
     setCheck(res);
     setBusy(false);
     if (res.ok) {
       setGitHub(res.settings);
       setToken("");
+      setScanned(null);
     }
   };
 
@@ -53,8 +67,33 @@ export default function Settings() {
         </div>
       </section>
 
+      {scanned && (
+        <section className="card stack">
+          <h3>Connect this device?</h3>
+          <p className="muted" style={{ margin: 0 }}>
+            Tap once to bring your results and progress here. Only continue if you scanned the code from your own screen.
+          </p>
+          {check && !check.ok && <div style={{ color: "var(--bad)" }}>{check.message}</div>}
+          <div className="row">
+            <button type="button" className="btn primary" disabled={busy} onClick={() => void connect(scanned)}>
+              {busy ? "Connecting…" : "Connect"}
+            </button>
+            <button type="button" className="btn" disabled={busy} onClick={() => setScanned(null)}>
+              Cancel
+            </button>
+          </div>
+        </section>
+      )}
+
+      {github && !scanned && <ConnectPhone token={github.token} />}
+
       <section className="card stack">
-        <h3>Connect</h3>
+        <h3>{github ? "Change token" : "Connect"}</h3>
+        {!github && (
+          <p style={{ margin: 0 }}>
+            <strong>Already connected on another device?</strong> Open Settings there, press "Show QR code" and scan it with this one. No token needed.
+          </p>
+        )}
         <ol className="muted" style={{ margin: 0, paddingLeft: 20 }}>
           <li>
             On GitHub, create a <strong>private</strong> repository for your data (any name, e.g. <code>ras-prep-data</code>), ticking "Add a README" so it is
@@ -64,7 +103,7 @@ export default function Settings() {
             Settings → Developer settings → Personal access tokens → <strong>Fine-grained tokens</strong> → Generate. Repository access:{" "}
             <em>Only select repositories</em> → that repo. Permissions: <strong>Contents: Read and write</strong>. Nothing else.
           </li>
-          <li>Paste the token below on each device once. The app finds the repository by itself. The token stays in this browser only.</li>
+          <li>Paste the token below, on your first device only. The app finds the repository by itself. Connect other devices with the QR code.</li>
         </ol>
         <label className="field">
           <span>Fine-grained token</span>
@@ -75,12 +114,12 @@ export default function Settings() {
             autoComplete="off"
             spellCheck={false}
             onChange={(e) => setToken(e.target.value.trim())}
-            onKeyDown={(e) => e.key === "Enter" && token && !busy && void connect()}
+            onKeyDown={(e) => e.key === "Enter" && token && !busy && void connect(token)}
           />
         </label>
-        {check && <div style={{ color: check.ok ? "var(--good)" : "var(--bad)" }}>{check.message}</div>}
+        {check && !scanned && <div style={{ color: check.ok ? "var(--good)" : "var(--bad)" }}>{check.message}</div>}
         <div className="row">
-          <button type="button" className="btn primary" disabled={busy || !token} onClick={() => void connect()}>
+          <button type="button" className="btn primary" disabled={busy || !token} onClick={() => void connect(token)}>
             {busy ? "Checking…" : github ? "Replace token" : "Connect & sync"}
           </button>
           {github && (
