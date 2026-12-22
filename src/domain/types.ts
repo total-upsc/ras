@@ -76,7 +76,15 @@ export type DiagramId =
   | "sun-path"
   | "hot-winds"
   | "monsoon-map"
-  | "rain-map";
+  | "rain-map"
+  | "river-map"
+  | "river-journey"
+  | "rain-drop"
+  | "drainage-patterns"
+  | "dam-map"
+  | "river-rank"
+  | "tributary-sort"
+  | "chambal-dams";
 
 export interface Flashcard {
   id: string;

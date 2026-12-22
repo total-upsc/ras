@@ -16,6 +16,14 @@ import SunPath from "./SunPath";
 import HotWinds from "./HotWinds";
 import MonsoonMap from "./MonsoonMap";
 import RainMap from "./RainMap";
+import RiverMap from "./RiverMap";
+import RiverJourney from "./RiverJourney";
+import RainDrop from "./RainDrop";
+import DrainagePatterns from "./DrainagePatterns";
+import DamMap from "./DamMap";
+import RiverRank from "./RiverRank";
+import TributarySort from "./TributarySort";
+import ChambalDams from "./ChambalDams";
 import AgeLadder from "./AgeLadder";
 import DivisionsMap from "./DivisionsMap";
 import ReliefProfile from "./ReliefProfile";
@@ -73,6 +81,14 @@ const REGISTRY: Record<DiagramId, ComponentType<DiagramProps>> = {
   "hot-winds": HotWinds,
   "monsoon-map": MonsoonMap,
   "rain-map": RainMap,
+  "river-map": RiverMap,
+  "river-journey": RiverJourney,
+  "rain-drop": RainDrop,
+  "drainage-patterns": DrainagePatterns,
+  "dam-map": DamMap,
+  "river-rank": RiverRank,
+  "tributary-sort": TributarySort,
+  "chambal-dams": ChambalDams,
   "district-shapes": DistrictShapes,
   "extent-map": ExtentMap,
   "globe-lines": GlobeLines,

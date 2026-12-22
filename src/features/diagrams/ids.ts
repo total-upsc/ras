@@ -39,4 +39,12 @@ export const DIAGRAM_IDS: DiagramId[] = [
   "hot-winds",
   "monsoon-map",
   "rain-map",
+  "river-map",
+  "river-journey",
+  "rain-drop",
+  "drainage-patterns",
+  "dam-map",
+  "river-rank",
+  "tributary-sort",
+  "chambal-dams",
 ];
