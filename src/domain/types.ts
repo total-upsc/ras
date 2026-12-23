@@ -84,7 +84,12 @@ export type DiagramId =
   | "dam-map"
   | "river-rank"
   | "tributary-sort"
-  | "chambal-dams";
+  | "chambal-dams"
+  | "lake-map"
+  | "salt-lake"
+  | "lake-view"
+  | "lake-sort"
+  | "lake-timeline";
 
 export interface Flashcard {
   id: string;

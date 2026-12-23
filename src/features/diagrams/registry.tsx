@@ -24,6 +24,11 @@ import DamMap from "./DamMap";
 import RiverRank from "./RiverRank";
 import TributarySort from "./TributarySort";
 import ChambalDams from "./ChambalDams";
+import LakeMap from "./LakeMap";
+import SaltLake from "./SaltLake";
+import LakeView from "./LakeView";
+import LakeSort from "./LakeSort";
+import LakeTimeline from "./LakeTimeline";
 import AgeLadder from "./AgeLadder";
 import DivisionsMap from "./DivisionsMap";
 import ReliefProfile from "./ReliefProfile";
@@ -89,6 +94,11 @@ const REGISTRY: Record<DiagramId, ComponentType<DiagramProps>> = {
   "river-rank": RiverRank,
   "tributary-sort": TributarySort,
   "chambal-dams": ChambalDams,
+  "lake-map": LakeMap,
+  "salt-lake": SaltLake,
+  "lake-view": LakeView,
+  "lake-sort": LakeSort,
+  "lake-timeline": LakeTimeline,
   "district-shapes": DistrictShapes,
   "extent-map": ExtentMap,
   "globe-lines": GlobeLines,

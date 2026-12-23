@@ -1,15 +1,9 @@
-import { useState } from "react";
-import { DiagramFrame, Seg, type DiagramProps } from "./Frame";
+import type { DiagramProps } from "./Frame";
+import SortGame, { card as c, type SortSet } from "./SortGame";
 
-type SetId = "tribs" | "twins";
-interface Card {
-  name: string;
-  to: string;
-  note: string;
-}
-const c = (name: string, to: string, note: string): Card => ({ name, to, note });
-const SETS: Record<SetId, { bins: string[]; cards: Card[] }> = {
+const SETS: Record<string, SortSet> = {
   tribs: {
+    label: "Tributaries",
     bins: ["Luni", "Mahi", "Chambal", "Banas"],
     cards: [
       c("Sukadi", "Luni", "SUKI in the Luni trick."),
@@ -37,6 +31,7 @@ const SETS: Record<SetId, { bins: string[]; cards: Card[] }> = {
     ],
   },
   twins: {
+    label: "Twin names",
     bins: ["Luni", "West Banas", "Mahi", "Banas", "Chambal", "Inland"],
     cards: [
       c("SAGI", "Luni", "SAGI → Luni, SABI → inland."),
@@ -58,93 +53,8 @@ const SETS: Record<SetId, { bins: string[]; cards: Card[] }> = {
     ],
   },
 };
-const shuffle = <T,>(a: T[]) =>
-  a
-    .map((x) => [Math.random(), x] as const)
-    .sort((p, q) => p[0] - q[0])
-    .map(([, x]) => x);
 
-/** One river name at a time: send it to the right main river. Wrong ones come back. */
+/** Send each river to the main river it joins. */
 export default function TributarySort({ props }: DiagramProps) {
-  const [set, setSet] = useState<SetId>((props?.set as SetId) ?? "tribs");
-  const [deck, setDeck] = useState(() => shuffle(SETS[(props?.set as SetId) ?? "tribs"].cards));
-  const [got, setGot] = useState<string | null>(null);
-  const [score, setScore] = useState<[number, number]>([0, 0]);
-  const card = deck[0];
-  const start = (s: SetId) => {
-    setSet(s);
-    setDeck(shuffle(SETS[s].cards));
-    setGot(null);
-    setScore([0, 0]);
-  };
-  const right = card && got === card.to;
-  return (
-    <DiagramFrame
-      title="Where does it go?"
-      controls={
-        <Seg<SetId>
-          label="Set"
-          value={set}
-          onChange={start}
-          options={[
-            ["tribs", "Tributaries"],
-            ["twins", "Twin names"],
-          ]}
-        />
-      }
-      info={
-        !card ? (
-          <div className="row">
-            <strong>
-              All sorted. {score[0]} right in {score[1]} tries.
-            </strong>
-            <button type="button" className="btn small primary" onClick={() => start(set)}>
-              Play again
-            </button>
-          </div>
-        ) : got ? (
-          <div className="row">
-            <span className={`chip ${right ? "good" : "bad"}`}>{right ? "Right" : `No, ${card.to}`}</span>
-            <span>{card.note}</span>
-            <button
-              type="button"
-              className="btn small primary"
-              onClick={() => {
-                setDeck(right ? deck.slice(1) : [...deck.slice(1), card]);
-                setGot(null);
-              }}
-            >
-              Next
-            </button>
-          </div>
-        ) : (
-          <span className="muted">{deck.length} left. A wrong one comes back later.</span>
-        )
-      }
-    >
-      {card && (
-        <div className="stack" style={{ gap: 14 }}>
-          <div style={{ textAlign: "center", fontSize: 28, fontWeight: 800, padding: "18px 8px", borderRadius: 12, background: "var(--surface-2)" }}>
-            {card.name}
-          </div>
-          <div className="grid grid-2" style={{ gridTemplateColumns: "1fr 1fr", gap: 8 }}>
-            {SETS[set].bins.map((b) => (
-              <button
-                key={b}
-                type="button"
-                className={`check-opt${got && b === card.to ? " right" : got === b ? " wrong" : ""}`}
-                onClick={() => {
-                  if (got) return;
-                  setGot(b);
-                  setScore(([r, t]) => [r + Number(b === card.to), t + 1]);
-                }}
-              >
-                {b}
-              </button>
-            ))}
-          </div>
-        </div>
-      )}
-    </DiagramFrame>
-  );
+  return <SortGame title="Where does it go?" sets={SETS} first={(props?.set as string) ?? "tribs"} />;
 }

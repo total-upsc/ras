@@ -47,4 +47,9 @@ export const DIAGRAM_IDS: DiagramId[] = [
   "river-rank",
   "tributary-sort",
   "chambal-dams",
+  "lake-map",
+  "salt-lake",
+  "lake-view",
+  "lake-sort",
+  "lake-timeline",
 ];
