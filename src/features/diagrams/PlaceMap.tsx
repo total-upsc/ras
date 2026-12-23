@@ -70,12 +70,41 @@ export default function PlaceMap({ title, sets, first }: { title: string; sets: 
   const chosen = dots.find((x) => x.name === sel);
   const lit = (x: Dot) => (quiz ? got !== null && (x.name === ask.name || x.name === got) : sel === x.name);
 
-  // names go where they fit: the chosen side first, then the others; a name with no room shows when tapped
+  // names go where they fit: the chosen side first, then the others; a name with no room stands a little away, joined to its mark by a line
   const taken: [number, number, number, number, string?][] = Object.entries(spot).map(([n, [x, y]]) => [x - 17 * u, y - 7 * u, x + 17 * u, y + 7 * u, n]);
-  const names = [...dots]
+  const free = (b: (typeof taken)[number], own?: string) =>
+    b[0] >= X0 &&
+    b[2] <= X1 &&
+    b[1] >= Y0 &&
+    b[3] <= Y1 &&
+    !taken.some((o) => (!own || o[4] !== own) && b[0] < o[2] && b[2] > o[0] && b[1] < o[3] && b[3] > o[1]);
+  const away = (name: string, len: number): { at: Pt; end: Pt } | undefined => {
+    const [px, py] = spot[name]!;
+    for (let far = 30; far <= 130; far += 10)
+      for (const deg of [30, 50, 10, 70, 90, -10, -30, 110, 130, 150, 170, 190, 210, -50, -70]) {
+        const c = Math.cos((deg * Math.PI) / 180);
+        const end: Pt = [px + far * u * c, py + far * u * Math.sin((deg * Math.PI) / 180)];
+        const at: Pt = [c >= 0 ? end[0] + 3 * u : end[0] - 3 * u - len, end[1] + 4.5 * u];
+        const b: (typeof taken)[number] = [at[0], at[1] - 10 * u, at[0] + len, at[1] + 3 * u];
+        // the line may not run over another mark or name
+        const clear = Array.from({ length: far / 2 }, (_, i) => ((i + 1) * 2) / far).every((t) => {
+          const [x, y] = [px + (end[0] - px) * t, py + (end[1] - py) * t];
+          return !taken.some((o) => {
+            const m = o[4] === undefined ? 0 : 6 * u; // marks are narrower than the room kept for them
+            return o[4] !== name && x > o[0] + m && x < o[2] - m && y > o[1] && y < o[3];
+          });
+        });
+        if (clear && free(b)) {
+          taken.push(b);
+          return { at, end };
+        }
+      }
+    return undefined;
+  };
+  const near = [...dots]
     .filter((x) => !phone && (!quiz || lit(x)))
     .sort((a, b) => Number(lit(b)) - Number(lit(a)))
-    .flatMap((x) => {
+    .map((x): { name: string; len: number; right: Pt; at?: Pt; lit: boolean } => {
       const [px, py] = spot[x.name]!;
       const len = x.name.length * 7.2 * u;
       const right: [number, number] = [px + 12 * u, py + 4.5 * u];
@@ -83,12 +112,19 @@ export default function PlaceMap({ title, sets, first }: { title: string; sets: 
       const tries: [number, number][] = [...(x.left ? [left, right] : [right, left]), [px - len / 2, py + 21 * u], [px - len / 2, py - 11 * u]];
       const at = tries.find(([tx, ty]) => {
         const b: (typeof taken)[number] = [tx, ty - 10 * u, tx + len, ty + 3 * u];
-        if (b[0] < X0 || b[2] > X1) return false;
-        if (taken.some((o) => o[4] !== x.name && b[0] < o[2] && b[2] > o[0] && b[1] < o[3] && b[3] > o[1])) return false;
+        if (!free(b, x.name)) return false;
         taken.push(b);
         return true;
       });
-      return at || lit(x) ? [{ name: x.name, at: at ?? right }] : [];
+      return { name: x.name, len, right, at, lit: lit(x) };
+    });
+  // from top to bottom, so the lines fan out and do not cross
+  const names = [...near]
+    .sort((a, b) => spot[a.name]![1] - spot[b.name]![1])
+    .flatMap((n): { name: string; at: Pt; end?: Pt }[] => {
+      if (n.at) return [{ name: n.name, at: n.at }];
+      const spare = away(n.name, n.len);
+      return spare ? [{ name: n.name, ...spare }] : n.lit ? [{ name: n.name, at: n.right }] : [];
     });
 
   return (
@@ -161,6 +197,22 @@ export default function PlaceMap({ title, sets, first }: { title: string; sets: 
                 />
               ))}
         </g>
+        {names.map(
+          (n) =>
+            n.end && (
+              <line
+                key={n.name}
+                x1={spot[n.name]![0]}
+                y1={spot[n.name]![1]}
+                x2={n.end[0]}
+                y2={n.end[1]}
+                stroke="var(--ink-2)"
+                strokeWidth={1.4 * u}
+                opacity={0.8}
+                pointerEvents="none"
+              />
+            ),
+        )}
         {dots.map((x) => {
           const [px, py] = spot[x.name]!;
           const bad = quiz && got === x.name && got !== ask.name;
