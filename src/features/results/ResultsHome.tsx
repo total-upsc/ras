@@ -1,6 +1,6 @@
 import { useMemo } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { ALL_CHAPTERS, CHAPTER_OF_QUESTION, QUESTIONS } from "@/content";
+import { ALL_CHAPTERS, CHAPTER_OF_QUESTION, QUESTIONS, subjectOf } from "@/content";
 import type { Skill } from "@/domain/types";
 import { breakdown, formatTime, latestByQuestion, score, SKILL_LABEL } from "@/domain/scoring";
 import { startTest } from "@/features/test/session";
@@ -33,7 +33,7 @@ export default function ResultsHome() {
         (k) => {
           const [cid, concept] = k.split("|") as [string, string];
           const ch = ALL_CHAPTERS.find((c) => c.id === cid);
-          return `${ch?.concepts[concept] ?? concept} (Ch ${ch?.number ?? "?"})`;
+          return `${ch?.concepts[concept] ?? concept} (${subjectOf(cid)?.short ?? ""} Ch ${ch?.number ?? "?"})`;
         },
       ),
     [attempts],

@@ -1,8 +1,9 @@
 import type { Chapter, Question, Subject } from "@/domain/types";
 import { rajGeo } from "./raj-geo";
+import { reasoning } from "./reasoning";
 
 /** Every subject in the app. Add new subjects here. */
-export const SUBJECTS: Subject[] = [rajGeo];
+export const SUBJECTS: Subject[] = [rajGeo, reasoning];
 
 export const ALL_CHAPTERS: Chapter[] = SUBJECTS.flatMap((s) => s.chapters);
 

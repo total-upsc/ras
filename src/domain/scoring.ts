@@ -81,7 +81,7 @@ export const SKILL_LABEL: Record<Skill, string> = {
   recall: "Direct recall",
   concept: "Concept (why / how)",
   elimination: "Statements & elimination",
-  spatial: "Map & direction",
+  spatial: "Map, figure & direction",
   chronology: "Order & age",
   indirect: "Indirect / applied",
 };

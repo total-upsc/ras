@@ -9,6 +9,11 @@ import SaltRise from "./SaltRise";
 import SoilErosion from "./SoilErosion";
 import PhScale from "./PhScale";
 import SoilSort from "./SoilSort";
+import CountFigure from "./CountFigure";
+import FigurePicture from "./FigurePicture";
+import PatternLab from "./PatternLab";
+import GridLab from "./GridLab";
+import CountGame from "./CountGame";
 import PeakChart from "./PeakChart";
 import FoldWear from "./FoldWear";
 import MagmaForms from "./MagmaForms";
@@ -133,6 +138,11 @@ const REGISTRY: Record<DiagramId, ComponentType<DiagramProps>> = {
   "soil-erosion": SoilErosion,
   "ph-scale": PhScale,
   "soil-sort": SoilSort,
+  "count-figure": CountFigure,
+  "figure-picture": FigurePicture,
+  "pattern-lab": PatternLab,
+  "grid-lab": GridLab,
+  "count-game": CountGame,
   "district-shapes": DistrictShapes,
   "extent-map": ExtentMap,
   "globe-lines": GlobeLines,

@@ -1,10 +1,15 @@
+import { useState } from "react";
 import { Link } from "react-router-dom";
 import { SUBJECTS, slug } from "@/content";
 import { useStore } from "@/sync/store";
 import { cardsKnown, chapterProgress } from "./progress";
 
+const KEY = "rasprep:subject";
+
 export default function LearnHome() {
   const progress = useStore((s) => s.progress);
+  const [open, setOpen] = useState(() => localStorage.getItem(KEY) ?? SUBJECTS[0]?.id ?? "");
+  const shown = SUBJECTS.find((s) => s.id === open) ?? SUBJECTS[0];
   return (
     <div className="stack">
       <div>
@@ -12,7 +17,23 @@ export default function LearnHome() {
         <h1>Chapter by chapter</h1>
         <p className="muted">Read a section, play with its diagram until you can explain it, then mark it learned.</p>
       </div>
-      {SUBJECTS.map((s) => (
+      <div className="row" role="group" aria-label="Subject">
+        {SUBJECTS.map((s) => (
+          <button
+            key={s.id}
+            type="button"
+            className="chip"
+            aria-pressed={s === shown}
+            onClick={() => {
+              localStorage.setItem(KEY, s.id);
+              setOpen(s.id);
+            }}
+          >
+            {s.title}
+          </button>
+        ))}
+      </div>
+      {SUBJECTS.filter((s) => s === shown).map((s) => (
         <section key={s.id} className="stack">
           <h2>{s.title}</h2>
           <div className="grid grid-2">

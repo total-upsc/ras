@@ -12,6 +12,7 @@ const KIND_LABEL: Record<Question["kind"], string> = {
   order: "Arrange in order",
   not: "NOT / incorrect",
   odd: "Odd one out",
+  figure: "Count the figure",
   map: "Map & direction",
   applied: "Applied",
 };
@@ -38,6 +39,7 @@ export function QuestionBody({ q, number }: { q: Question; number?: number }) {
       ) : (
         <div style={{ fontWeight: 600, fontSize: "1.06rem" }}>{q.stem}</div>
       )}
+      {q.picture && <Diagram id={q.picture.diagram} props={q.picture.props} />}
       {q.statements && (
         <ol style={{ margin: 0, paddingLeft: 24 }}>
           {q.statements.map((s) => (

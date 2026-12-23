@@ -8,6 +8,8 @@ export interface Subject {
   title: string; // "Rajasthan Geography"
   short: string; // "Raj Geo"
   chapters: Chapter[];
+  /** ready-made papers, one tap to start */
+  mocks?: { id: string; title: string; note: string; questionIds: string[] }[];
 }
 
 export interface Chapter {
@@ -106,7 +108,12 @@ export type DiagramId =
   | "salt-rise"
   | "soil-erosion"
   | "ph-scale"
-  | "soil-sort";
+  | "soil-sort"
+  | "count-figure"
+  | "figure-picture"
+  | "pattern-lab"
+  | "grid-lab"
+  | "count-game";
 
 export interface Flashcard {
   id: string;
@@ -126,6 +133,7 @@ export type QuestionKind =
   | "order" // chronological / spatial sequence
   | "not" // "Which is NOT / incorrectly matched?"
   | "odd" // odd one out
+  | "figure" // count the shapes in the picture
   | "map" // direction / location thinking
   | "applied"; // indirect: apply the idea to a new situation
 
@@ -140,6 +148,8 @@ export interface Question {
   /** concept id (keys of Chapter.concepts) */
   concept: string;
   stem: string;
+  /** picture printed with the question (it must not show the answer) */
+  picture?: { diagram: DiagramId; props?: Record<string, unknown> };
   /** numbered statements, list pairs or items shown under the stem */
   statements?: string[];
   list?: { left: string[]; right: string[]; leftTitle?: string; rightTitle?: string };

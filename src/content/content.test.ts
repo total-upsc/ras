@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { ALL_CHAPTERS } from "./index";
+import { ALL_CHAPTERS, QUESTIONS, SUBJECTS } from "./index";
+import { isFigure } from "./figures";
 import { DIAGRAM_IDS } from "@/features/diagrams/ids";
 
 // Guards every chapter, present and future: a broken question fails the build.
@@ -25,6 +26,7 @@ describe.each(ALL_CHAPTERS.map((c) => [c.id, c] as const))("chapter %s", (_id, c
     if (q.kind === "statements" || q.kind === "how-many" || q.kind === "order") expect(q.statements?.length).toBeGreaterThan(1);
     if (q.kind === "assertion") expect(q.stem).toMatch(/^Assertion \(A\): .+\nReason \(R\): .+/);
     if (q.kind === "match") expect(q.list).toBeDefined();
+    if (q.kind === "figure") expect(isFigure(q.picture?.props?.fig)).toBe(true);
     if (q.figure) expect(DIAGRAM_IDS).toContain(q.figure.diagram);
   });
 
@@ -35,6 +37,15 @@ describe.each(ALL_CHAPTERS.map((c) => [c.id, c] as const))("chapter %s", (_id, c
   it("has unique section and flashcard ids", () => {
     expect(new Set(ch.sections.map((s) => s.id)).size).toBe(ch.sections.length);
     expect(new Set(ch.flashcards.map((c) => c.id)).size).toBe(ch.flashcards.length);
+  });
+});
+
+describe("ready papers", () => {
+  it("only use real questions, each once", () => {
+    for (const m of SUBJECTS.flatMap((s) => s.mocks ?? [])) {
+      expect(new Set(m.questionIds).size).toBe(m.questionIds.length);
+      for (const id of m.questionIds) expect(QUESTIONS.has(id), id).toBe(true);
+    }
   });
 });
 

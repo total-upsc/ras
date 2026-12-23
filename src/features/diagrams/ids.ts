@@ -69,4 +69,9 @@ export const DIAGRAM_IDS: DiagramId[] = [
   "soil-erosion",
   "ph-scale",
   "soil-sort",
+  "count-figure",
+  "figure-picture",
+  "pattern-lab",
+  "grid-lab",
+  "count-game",
 ];

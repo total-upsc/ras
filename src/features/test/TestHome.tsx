@@ -26,10 +26,13 @@ export default function TestHome() {
 
   const toggle = <T,>(list: T[], x: T) => (list.includes(x) ? list.filter((y) => y !== x) : [...list, x]);
 
-  const start = () => {
+  const begin = (o: TestOptions) => {
     if (active && !confirm("You have a test in progress. Throw it away and start a new one?")) return;
-    if (startTest(opts, attempts)) navigate("/test/run");
+    if (startTest(o, attempts)) navigate("/test/run");
   };
+  const start = () => begin(opts);
+  const startPaper = (title: string, questionIds: string[]) =>
+    begin({ chapterIds: [], mode: "exam", count: "all", skills: [], focus: "all", questionIds, title });
 
   return (
     <div className="stack">
@@ -54,6 +57,28 @@ export default function TestHome() {
             Resume
           </Link>
         </div>
+      )}
+
+      {SUBJECTS.some((s) => s.mocks) && (
+        <section className="card stack">
+          <h3>Ready papers</h3>
+          {SUBJECTS.flatMap((s) => (s.mocks ?? []).map((m) => ({ s, m }))).map(({ s, m }) => (
+            <div key={m.id} className="row">
+              <div>
+                <strong>
+                  {s.title}: {m.title}
+                </strong>
+                <div className="faint">
+                  {m.questionIds.length} questions · {Math.ceil((m.questionIds.length * SECONDS_PER_QUESTION) / 60)} min · {m.note}
+                </div>
+              </div>
+              <span className="spacer" />
+              <button type="button" className="btn small primary" onClick={() => startPaper(`${s.short}: ${m.title}`, m.questionIds)}>
+                Start
+              </button>
+            </div>
+          ))}
+        </section>
       )}
 
       <section className="card stack">

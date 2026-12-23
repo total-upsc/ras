@@ -1,7 +1,7 @@
 // The test in progress, kept in localStorage so a reload or closed tab does not lose it.
 
 import { useSyncExternalStore } from "react";
-import { ALL_CHAPTERS, CHAPTER_OF_QUESTION, QUESTIONS } from "@/content";
+import { ALL_CHAPTERS, CHAPTER_OF_QUESTION, QUESTIONS, SUBJECTS } from "@/content";
 import type { Attempt, Choice, Question, Response, Skill } from "@/domain/types";
 import { latestByQuestion } from "@/domain/scoring";
 
@@ -109,10 +109,12 @@ export function startTest(opts: TestOptions, attempts: Attempt[]): TestSession |
   const picked = opts.count === "all" ? pool : pool.slice(0, opts.count);
   if (!picked.length) return null;
   const chapterIds = opts.questionIds ? [...new Set(picked.map((q) => CHAPTER_OF_QUESTION.get(q.id)!.id))] : opts.chapterIds;
-  const names = ALL_CHAPTERS.filter((c) => chapterIds.includes(c.id)).map((c) => `Ch ${c.number}`);
+  const names = SUBJECTS.map((s) => [s.short, s.chapters.filter((c) => chapterIds.includes(c.id)).map((c) => c.number)] as const)
+    .filter(([, n]) => n.length)
+    .map(([short, n]) => `${short} Ch ${n.join(", ")}`);
   const s: TestSession = {
     id: newId(),
-    title: opts.title ?? `${names.join(", ")} · ${opts.mode === "exam" ? "Exam" : "Practice"}`,
+    title: opts.title ?? `${names.join(" + ")} · ${opts.mode === "exam" ? "Exam" : "Practice"}`,
     chapterIds,
     mode: opts.mode,
     questionIds: picked.map((q) => q.id),
