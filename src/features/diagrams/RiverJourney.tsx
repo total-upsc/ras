@@ -11,7 +11,7 @@ export default function RiverJourney({ props }: DiagramProps) {
   const [trib, setTrib] = useState<string | null>(null);
   const many = j.main.length > 1;
   const map = useMemo(() => {
-    const mains = j.main.map(riverPoints);
+    const mains = j.line ? [j.line.map(P)] : j.main.map(riverPoints);
     const stops = j.stops.map((s) => P(s.at));
     // zoom to the river, its stops and the side rivers, with room for names
     const small = j.tribs
@@ -33,7 +33,7 @@ export default function RiverJourney({ props }: DiagramProps) {
   const done = upTo(map.mains[0]!, t);
   const boat = done[done.length - 1]!;
   const stop = j.stops[i]!;
-  const color = SYSTEMS[RIVER_LINES[j.main[0]!]!.system].color;
+  const color = j.color ?? SYSTEMS[RIVER_LINES[j.main[0]!]!.system].color;
   const last = j.stops.length - 1;
   const go = (n: number) => {
     setI(n);

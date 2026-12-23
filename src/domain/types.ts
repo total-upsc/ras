@@ -89,7 +89,16 @@ export type DiagramId =
   | "salt-lake"
   | "lake-view"
   | "lake-sort"
-  | "lake-timeline";
+  | "lake-timeline"
+  | "canal-map"
+  | "project-map"
+  | "project-sort"
+  | "irrigation-share"
+  | "lift-lab"
+  | "water-log"
+  | "water-store"
+  | "water-level"
+  | "water-timeline";
 
 export interface Flashcard {
   id: string;

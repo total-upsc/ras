@@ -23,6 +23,8 @@ export interface PlaceSet {
   zoom?: [number, number, number, number];
   aravalli?: boolean;
   key?: [string, string][];
+  /** more rivers or canals to draw: line and colour */
+  lines?: [Pt[], string][];
 }
 export const dot = (name: string, lon: number, lat: number, clue: string, note: string, left = false): Dot => ({ name, at: [lon, lat], clue, note, left });
 const pick = (dots: Dot[], not?: string) => {
@@ -197,6 +199,18 @@ export default function PlaceMap({ title, sets, first }: { title: string; sets: 
                 />
               ))}
         </g>
+        {set.lines?.map(([pts, color], i) => (
+          <polyline
+            key={i}
+            points={toLine(pts.map(P))}
+            fill="none"
+            stroke={color}
+            strokeWidth={3 * u}
+            strokeLinejoin="round"
+            opacity={0.75}
+            pointerEvents="none"
+          />
+        ))}
         {names.map(
           (n) =>
             n.end && (

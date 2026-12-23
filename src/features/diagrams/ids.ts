@@ -52,4 +52,13 @@ export const DIAGRAM_IDS: DiagramId[] = [
   "lake-view",
   "lake-sort",
   "lake-timeline",
+  "canal-map",
+  "project-map",
+  "project-sort",
+  "irrigation-share",
+  "lift-lab",
+  "water-log",
+  "water-store",
+  "water-level",
+  "water-timeline",
 ];

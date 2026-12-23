@@ -29,6 +29,15 @@ import SaltLake from "./SaltLake";
 import LakeView from "./LakeView";
 import LakeSort from "./LakeSort";
 import LakeTimeline from "./LakeTimeline";
+import CanalMap from "./CanalMap";
+import ProjectMap from "./ProjectMap";
+import ProjectSort from "./ProjectSort";
+import IrrigationShare from "./IrrigationShare";
+import LiftLab from "./LiftLab";
+import WaterLog from "./WaterLog";
+import WaterStore from "./WaterStore";
+import WaterLevel from "./WaterLevel";
+import WaterTimeline from "./WaterTimeline";
 import AgeLadder from "./AgeLadder";
 import DivisionsMap from "./DivisionsMap";
 import ReliefProfile from "./ReliefProfile";
@@ -99,6 +108,15 @@ const REGISTRY: Record<DiagramId, ComponentType<DiagramProps>> = {
   "lake-view": LakeView,
   "lake-sort": LakeSort,
   "lake-timeline": LakeTimeline,
+  "canal-map": CanalMap,
+  "project-map": ProjectMap,
+  "project-sort": ProjectSort,
+  "irrigation-share": IrrigationShare,
+  "lift-lab": LiftLab,
+  "water-log": WaterLog,
+  "water-store": WaterStore,
+  "water-level": WaterLevel,
+  "water-timeline": WaterTimeline,
   "district-shapes": DistrictShapes,
   "extent-map": ExtentMap,
   "globe-lines": GlobeLines,

@@ -1,3 +1,4 @@
+import { IGNP, NARMADA } from "./canals";
 import { RIVER_LINES, type RiverSystem } from "./rivers.generated";
 
 export { RIVER_LINES, type RiverSystem };
@@ -92,12 +93,44 @@ export interface Journey {
   title: string;
   /** rivers drawn thick (the first one is travelled) */
   main: string[];
+  /** a canal: its own line and colour in place of a river */
+  line?: Pt[];
+  color?: string;
   /** [name, note] of side rivers */
   tribs: [string, string][];
   stops: Stop[];
 }
 
 export const JOURNEYS: Record<string, Journey> = {
+  ignp: {
+    title: "Indira Gandhi canal: Harike to Gadra Road",
+    main: [],
+    line: IGNP,
+    color: "#1fa39a",
+    tribs: [],
+    stops: [
+      s("dam", 74.95, 31.15, "Harike barrage", "SUTLEJ and BEAS meet here, in Punjab. The FEEDER starts: 204 km that only carry water."),
+      s("town", 74.45, 29.95, "Masitawali", "Hanumangarh. The feeder ends, the MAIN CANAL starts: 445 km."),
+      s("town", 73.15, 28.75, "Bikaner side", "The district helped the MOST. Lifts go left, branches go right."),
+      s("town", 72.8, 28.5, "Pugal", "PHASE I ends here: 204 + 189 = 393 km."),
+      s("town", 71.3, 27.3, "Mohangarh", "Jaisalmer. PHASE II ends: 256 km. The main canal is over."),
+      s("end", 70.62, 25.72, "Gadra Road", "Barmer. End of the BABA RAMDEV sub-branch, 165 km from Mohangarh."),
+    ],
+  },
+  narmada: {
+    title: "Narmada canal: Sardar Sarovar to Barmer",
+    main: [],
+    line: NARMADA,
+    color: "#3f97d6",
+    tribs: [],
+    stops: [
+      s("dam", 73.67, 21.83, "Sardar Sarovar", "The dam on the Narmada in Gujarat. 458 km to go before Rajasthan."),
+      s("town", 72.6, 23.2, "Gujarat", "The canal crosses the Mahi and the Sabarmati on its way north."),
+      s("town", 71.75, 24.55, "Silu village", "Enters Rajasthan near Sanchore, JALORE. Narmadeshwar temple. Water came in 2008."),
+      s("town", 71.72, 24.9, "Sanchore side", "Sanchore and Bhadreda lifts. DRIP and SPRINKLER are compulsory."),
+      s("end", 71.55, 25.3, "Barmer", "Panoria lift. 74 km in Rajasthan, 532 km in all."),
+    ],
+  },
   luni: {
     title: "Luni: Ajmer to the Rann of Kutch",
     main: ["Luni"],
