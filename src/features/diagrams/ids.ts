@@ -61,4 +61,12 @@ export const DIAGRAM_IDS: DiagramId[] = [
   "water-store",
   "water-level",
   "water-timeline",
+  "soil-map",
+  "soil-mix",
+  "soil-profile",
+  "soil-water",
+  "salt-rise",
+  "soil-erosion",
+  "ph-scale",
+  "soil-sort",
 ];

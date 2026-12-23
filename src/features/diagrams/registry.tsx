@@ -1,6 +1,14 @@
 import type { ComponentType } from "react";
 import type { DiagramId } from "@/domain/types";
 import AravalliMap from "./AravalliMap";
+import SoilMap from "./SoilMap";
+import SoilMix from "./SoilMix";
+import SoilProfile from "./SoilProfile";
+import SoilWater from "./SoilWater";
+import SaltRise from "./SaltRise";
+import SoilErosion from "./SoilErosion";
+import PhScale from "./PhScale";
+import SoilSort from "./SoilSort";
 import PeakChart from "./PeakChart";
 import FoldWear from "./FoldWear";
 import MagmaForms from "./MagmaForms";
@@ -117,6 +125,14 @@ const REGISTRY: Record<DiagramId, ComponentType<DiagramProps>> = {
   "water-store": WaterStore,
   "water-level": WaterLevel,
   "water-timeline": WaterTimeline,
+  "soil-map": SoilMap,
+  "soil-mix": SoilMix,
+  "soil-profile": SoilProfile,
+  "soil-water": SoilWater,
+  "salt-rise": SaltRise,
+  "soil-erosion": SoilErosion,
+  "ph-scale": PhScale,
+  "soil-sort": SoilSort,
   "district-shapes": DistrictShapes,
   "extent-map": ExtentMap,
   "globe-lines": GlobeLines,

@@ -98,7 +98,15 @@ export type DiagramId =
   | "water-log"
   | "water-store"
   | "water-level"
-  | "water-timeline";
+  | "water-timeline"
+  | "soil-map"
+  | "soil-mix"
+  | "soil-profile"
+  | "soil-water"
+  | "salt-rise"
+  | "soil-erosion"
+  | "ph-scale"
+  | "soil-sort";
 
 export interface Flashcard {
   id: string;
