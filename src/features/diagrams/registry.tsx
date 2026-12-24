@@ -9,6 +9,14 @@ import SaltRise from "./SaltRise";
 import SoilErosion from "./SoilErosion";
 import PhScale from "./PhScale";
 import SoilSort from "./SoilSort";
+import MineralMap from "./MineralMap";
+import MineralSort from "./MineralSort";
+import OreBirth from "./OreBirth";
+import MarbleSlabs from "./MarbleSlabs";
+import MineralShare from "./MineralShare";
+import OilTrap from "./OilTrap";
+import CoalLadder from "./CoalLadder";
+import MineralTimeline from "./MineralTimeline";
 import CountFigure from "./CountFigure";
 import FigurePicture from "./FigurePicture";
 import PatternLab from "./PatternLab";
@@ -138,6 +146,14 @@ const REGISTRY: Record<DiagramId, ComponentType<DiagramProps>> = {
   "soil-erosion": SoilErosion,
   "ph-scale": PhScale,
   "soil-sort": SoilSort,
+  "mineral-map": MineralMap,
+  "mineral-sort": MineralSort,
+  "ore-birth": OreBirth,
+  "marble-slabs": MarbleSlabs,
+  "mineral-share": MineralShare,
+  "oil-trap": OilTrap,
+  "coal-ladder": CoalLadder,
+  "mineral-timeline": MineralTimeline,
   "count-figure": CountFigure,
   "figure-picture": FigurePicture,
   "pattern-lab": PatternLab,
