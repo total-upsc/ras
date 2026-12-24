@@ -11,6 +11,12 @@ export interface SoilSystem {
   label: string;
   short: string;
   zones: SoilZone[];
+  /** heading, quiz question before the district name, and text for a district in no group */
+  title: string;
+  ask: string;
+  none?: string;
+  /** one more line for a district */
+  facts?: Record<string, string>;
   /** districts too mixed for a fair quiz */
   skip?: string[];
 }
@@ -27,6 +33,8 @@ const EAST = ["Alwar", "Bharatpur", "Karauli", "Dhaulpur", "Dausa"];
 
 export const SOILS: Record<SoilView, SoilSystem> = {
   general: {
+    title: "Soils of Rajasthan",
+    ask: "Soil of",
     label: "8 soils",
     short: "General",
     zones: [
@@ -71,6 +79,8 @@ export const SOILS: Record<SoilView, SoilSystem> = {
     ],
   },
   agri: {
+    title: "Soils of Rajasthan",
+    ask: "Soil of",
     label: "14 types",
     short: "Agri",
     skip: ["Hanumangarh"],
@@ -128,6 +138,8 @@ export const SOILS: Record<SoilView, SoilSystem> = {
     ],
   },
   usda: {
+    title: "Soils of Rajasthan",
+    ask: "Soil of",
     label: "5 orders",
     short: "USDA",
     zones: [
@@ -155,6 +167,9 @@ export const SOILS: Record<SoilView, SoilSystem> = {
     ],
   },
   problems: {
+    title: "Where the soil is sick",
+    ask: "Main soil problem of",
+    none: "not marked in this list",
     label: "Problems",
     short: "Sick",
     zones: [

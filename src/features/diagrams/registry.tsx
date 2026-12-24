@@ -17,6 +17,14 @@ import MineralShare from "./MineralShare";
 import OilTrap from "./OilTrap";
 import CoalLadder from "./CoalLadder";
 import MineralTimeline from "./MineralTimeline";
+import ForestMap from "./ForestMap";
+import GreenMap from "./GreenMap";
+import ForestSort from "./ForestSort";
+import ForestTimeline from "./ForestTimeline";
+import RainForest from "./RainForest";
+import ForestGrid from "./ForestGrid";
+import CanopyLab from "./CanopyLab";
+import KhejriParts from "./KhejriParts";
 import CountFigure from "./CountFigure";
 import FigurePicture from "./FigurePicture";
 import PatternLab from "./PatternLab";
@@ -154,6 +162,14 @@ const REGISTRY: Record<DiagramId, ComponentType<DiagramProps>> = {
   "oil-trap": OilTrap,
   "coal-ladder": CoalLadder,
   "mineral-timeline": MineralTimeline,
+  "forest-map": ForestMap,
+  "green-map": GreenMap,
+  "forest-sort": ForestSort,
+  "forest-timeline": ForestTimeline,
+  "rain-forest": RainForest,
+  "forest-grid": ForestGrid,
+  "canopy-lab": CanopyLab,
+  "khejri-parts": KhejriParts,
   "count-figure": CountFigure,
   "figure-picture": FigurePicture,
   "pattern-lab": PatternLab,
