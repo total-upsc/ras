@@ -25,6 +25,14 @@ import RainForest from "./RainForest";
 import ForestGrid from "./ForestGrid";
 import CanopyLab from "./CanopyLab";
 import KhejriParts from "./KhejriParts";
+import WildlifeMap from "./WildlifeMap";
+import WildlifeSort from "./WildlifeSort";
+import WildlifeTimeline from "./WildlifeTimeline";
+import ProtectLadder from "./ProtectLadder";
+import ReserveRings from "./ReserveRings";
+import SariskaStory from "./SariskaStory";
+import WireLab from "./WireLab";
+import MascotMap from "./MascotMap";
 import CountFigure from "./CountFigure";
 import FigurePicture from "./FigurePicture";
 import PatternLab from "./PatternLab";
@@ -170,6 +178,14 @@ const REGISTRY: Record<DiagramId, ComponentType<DiagramProps>> = {
   "forest-grid": ForestGrid,
   "canopy-lab": CanopyLab,
   "khejri-parts": KhejriParts,
+  "wildlife-map": WildlifeMap,
+  "wildlife-sort": WildlifeSort,
+  "wildlife-timeline": WildlifeTimeline,
+  "protect-ladder": ProtectLadder,
+  "reserve-rings": ReserveRings,
+  "sariska-story": SariskaStory,
+  "wire-lab": WireLab,
+  "mascot-map": MascotMap,
   "count-figure": CountFigure,
   "figure-picture": FigurePicture,
   "pattern-lab": PatternLab,

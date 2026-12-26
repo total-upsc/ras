@@ -17,6 +17,8 @@ export interface SoilSystem {
   none?: string;
   /** one more line for a district */
   facts?: Record<string, string>;
+  /** the quiz asks for the fact of a district, not for its group */
+  askFacts?: boolean;
   /** districts too mixed for a fair quiz */
   skip?: string[];
 }

@@ -22,7 +22,12 @@ interface Ask {
 }
 // only districts with one soil are asked, so there is always one right answer
 const makeAsk = (s: SoilSystem, not?: string): Ask => {
-  const { zones, skip } = s;
+  const { zones, skip, facts } = s;
+  if (s.askFacts && facts) {
+    const [district, right] = shuffle(Object.entries(facts).filter(([d]) => d !== not))[0]!;
+    const wrong = shuffle([...new Set(Object.values(facts))].filter((f) => f !== right)).slice(0, 3);
+    return { district, right, options: shuffle([right, ...wrong]) };
+  }
   const pool = RAJ_DISTRICTS.map((d) => d.name).filter((d) => d !== not && !skip?.includes(d) && zonesOf(s, d).length === 1);
   const district = shuffle(pool)[0]!;
   const right = zonesOf(s, district)[0]!.name;
