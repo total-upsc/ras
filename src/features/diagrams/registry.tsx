@@ -33,6 +33,15 @@ import ReserveRings from "./ReserveRings";
 import SariskaStory from "./SariskaStory";
 import WireLab from "./WireLab";
 import MascotMap from "./MascotMap";
+import FarmYear from "./FarmYear";
+import CropSort from "./CropSort";
+import CropShare from "./CropShare";
+import AgriZones from "./AgriZones";
+import CropMap from "./CropMap";
+import HillFarm from "./HillFarm";
+import AgriMap from "./AgriMap";
+import HerdLab from "./HerdLab";
+import LivestockSort from "./LivestockSort";
 import CountFigure from "./CountFigure";
 import FigurePicture from "./FigurePicture";
 import PatternLab from "./PatternLab";
@@ -186,6 +195,15 @@ const REGISTRY: Record<DiagramId, ComponentType<DiagramProps>> = {
   "sariska-story": SariskaStory,
   "wire-lab": WireLab,
   "mascot-map": MascotMap,
+  "farm-year": FarmYear,
+  "crop-sort": CropSort,
+  "crop-share": CropShare,
+  "agri-zones": AgriZones,
+  "crop-map": CropMap,
+  "hill-farm": HillFarm,
+  "agri-map": AgriMap,
+  "herd-lab": HerdLab,
+  "livestock-sort": LivestockSort,
   "count-figure": CountFigure,
   "figure-picture": FigurePicture,
   "pattern-lab": PatternLab,
