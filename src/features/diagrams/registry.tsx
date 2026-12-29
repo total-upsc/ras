@@ -61,6 +61,16 @@ import TribeSort from "./TribeSort";
 import IndustryShare from "./IndustryShare";
 import WeightLab from "./WeightLab";
 import DecadeGrowth from "./DecadeGrowth";
+import EnergyMap from "./EnergyMap";
+import EnergySort from "./EnergySort";
+import EnergyPairs from "./EnergyPairs";
+import EnergyTimeline from "./EnergyTimeline";
+import PowerDay from "./PowerDay";
+import BigOrSmall from "./BigOrSmall";
+import TourMap from "./TourMap";
+import TourSort from "./TourSort";
+import TourPairs from "./TourPairs";
+import TourTimeline from "./TourTimeline";
 import FactoryMap from "./FactoryMap";
 import IndustryPairs from "./IndustryPairs";
 import SizeLab from "./SizeLab";
@@ -252,6 +262,16 @@ const REGISTRY: Record<DiagramId, ComponentType<DiagramProps>> = {
   "industry-pairs": IndustryPairs,
   "size-lab": SizeLab,
   "decade-growth": DecadeGrowth,
+  "energy-map": EnergyMap,
+  "energy-sort": EnergySort,
+  "energy-pairs": EnergyPairs,
+  "energy-timeline": EnergyTimeline,
+  "power-day": PowerDay,
+  "big-or-small": BigOrSmall,
+  "tour-map": TourMap,
+  "tour-sort": TourSort,
+  "tour-pairs": TourPairs,
+  "tour-timeline": TourTimeline,
   "count-figure": CountFigure,
   "figure-picture": FigurePicture,
   "pattern-lab": PatternLab,

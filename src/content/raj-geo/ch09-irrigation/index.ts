@@ -7,7 +7,7 @@ export const ch09: Chapter = {
   number: 9,
   title: "Irrigation and Water Conservation",
   summary: "Chambal, Mahi and Bhakra, the Indira Gandhi canal with its lifts, Ram Jal Setu, and the old and new ways of saving water.",
-  lectures: "F6 Lec 42-50",
+  lectures: "F6 Lec 42-50, 83",
   sections,
   questions,
   concepts: {

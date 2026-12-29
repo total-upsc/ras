@@ -171,6 +171,60 @@ const SETS: Record<string, OrderSet> = {
       ["Christian", "0.14%"],
     ],
   },
+  thermal: {
+    label: "Coal stations",
+    ask: "Biggest station first",
+    items: [
+      ["Suratgarh", "2,820 MW"],
+      ["Chhabra", "2,320 MW"],
+      ["Kawai", "1,320 MW"],
+      ["Kota", "1,240 MW"],
+      ["Kalisindh", "1,200 MW"],
+    ],
+  },
+  chambal: {
+    label: "Chambal dams",
+    ask: "From SOUTH to NORTH",
+    items: [
+      ["Gandhi Sagar", "115 MW, MP"],
+      ["Rana Pratap Sagar", "172 MW"],
+      ["Jawahar Sagar", "99 MW"],
+      ["Kota Barrage", "No power"],
+    ],
+  },
+  windstates: {
+    label: "Wind states",
+    ask: "Most wind plants first",
+    items: [
+      ["Gujarat", "1st"],
+      ["Tamil Nadu", "2nd"],
+      ["Karnataka", "3rd"],
+      ["Maharashtra", "4th"],
+      ["Rajasthan", "5th"],
+    ],
+  },
+  temples: {
+    label: "Temples",
+    ask: "Most Indian visits first (2025)",
+    items: [
+      ["Khatu Shyam", "258 lakh"],
+      ["Pushkar", "132 lakh"],
+      ["Sanwaliya Seth", "119 lakh"],
+      ["Ajmer Dargah", "85 lakh"],
+      ["Ramdevra", "72 lakh"],
+    ],
+  },
+  abroad: {
+    label: "Foreign visits",
+    ask: "Most foreign visits first (2025)",
+    items: [
+      ["Jaipur", "5.60 lakh"],
+      ["Udaipur", "4.71 lakh"],
+      ["Jodhpur", "1.89 lakh"],
+      ["Jaisalmer", "1.54 lakh"],
+      ["Dausa", "0.84 lakh"],
+    ],
+  },
   belt: {
     label: "Bangar belt",
     ask: "Go from south to north",
@@ -186,6 +240,8 @@ const GROUPS = [
   ["states", "pakistan", "line", "countries", "districts"],
   ["area", "people", "rain", "grains", "rocks", "belt"],
   ["exports", "parts"],
+  ["thermal", "chambal", "windstates"],
+  ["temples", "abroad"],
   ["towns", "tribes", "faiths"],
 ];
 

@@ -5,7 +5,7 @@ import { sections } from "./sections";
 export const ch05: Chapter = {
   id: "raj-geo/ch05",
   number: 5,
-  title: "Climate of Rajasthan",
+  title: "Climate and Monsoon of Rajasthan",
   summary: "Why Rajasthan is hot and dry: 7 factors, the codes of Köppen, Trewartha and Thornthwaite, the seasons, the monsoon and winter rain.",
   lectures: "F6 Lec 21-30",
   sections,
