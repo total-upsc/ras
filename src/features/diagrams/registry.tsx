@@ -42,6 +42,16 @@ import HillFarm from "./HillFarm";
 import AgriMap from "./AgriMap";
 import HerdLab from "./HerdLab";
 import LivestockSort from "./LivestockSort";
+import PeopleMap from "./PeopleMap";
+import RankLadder from "./RankLadder";
+import HundredPeople from "./HundredPeople";
+import TribeMap from "./TribeMap";
+import TribeSort from "./TribeSort";
+import IndustryShare from "./IndustryShare";
+import WeightLab from "./WeightLab";
+import FactoryMap from "./FactoryMap";
+import FactorySort from "./FactorySort";
+import IndustryTimeline from "./IndustryTimeline";
 import CountFigure from "./CountFigure";
 import FigurePicture from "./FigurePicture";
 import PatternLab from "./PatternLab";
@@ -204,6 +214,16 @@ const REGISTRY: Record<DiagramId, ComponentType<DiagramProps>> = {
   "agri-map": AgriMap,
   "herd-lab": HerdLab,
   "livestock-sort": LivestockSort,
+  "people-map": PeopleMap,
+  "rank-ladder": RankLadder,
+  "hundred-people": HundredPeople,
+  "tribe-map": TribeMap,
+  "tribe-sort": TribeSort,
+  "industry-share": IndustryShare,
+  "weight-lab": WeightLab,
+  "factory-map": FactoryMap,
+  "factory-sort": FactorySort,
+  "industry-timeline": IndustryTimeline,
   "count-figure": CountFigure,
   "figure-picture": FigurePicture,
   "pattern-lab": PatternLab,

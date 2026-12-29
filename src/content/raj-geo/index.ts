@@ -12,13 +12,14 @@ import { ch11 } from "./ch11-minerals";
 import { ch12 } from "./ch12-vegetation";
 import { ch13 } from "./ch13-wildlife";
 import { ch14 } from "./ch14-agriculture";
+import { ch15 } from "./ch15-industry";
 
 // Add the next chapter here (folder ch02-..., same shape as ch01-origin).
 export const rajGeo: Subject = {
   id: "raj-geo",
   title: "Rajasthan Geography",
   short: "Raj Geo",
-  chapters: [ch01, ch02, ch03, ch04, ch05, ch07, ch08, ch09, ch10, ch11, ch12, ch13, ch14],
+  chapters: [ch01, ch02, ch03, ch04, ch05, ch07, ch08, ch09, ch10, ch11, ch12, ch13, ch14, ch15],
   mocks: [
     {
       id: "rg11-m1",
@@ -126,6 +127,33 @@ export const rajGeo: Subject = {
         "rg14-q051",
         "rg14-q055",
         "rg14-q064",
+      ],
+    },
+    {
+      id: "rg15-m1",
+      title: "Industry and population mock",
+      note: "20 questions, 10 on themes from real RAS papers",
+      questionIds: [
+        "rg15-q001",
+        "rg15-q005",
+        "rg15-q008",
+        "rg15-q013",
+        "rg15-q016",
+        "rg15-q020",
+        "rg15-q024",
+        "rg15-q028",
+        "rg15-q031",
+        "rg15-q033",
+        "rg15-q036",
+        "rg15-q038",
+        "rg15-q041",
+        "rg15-q043",
+        "rg15-q045",
+        "rg15-q049",
+        "rg15-q051",
+        "rg15-q056",
+        "rg15-q058",
+        "rg15-q061",
       ],
     },
   ],
