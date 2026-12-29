@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { RAJ_DISTRICTS, RAJ_FRAME } from "@/content/geo/maps.generated";
 import { project } from "@/content/geo/types";
-import { Compass, DiagramFrame, type DiagramProps } from "./Frame";
+import { Compass, DiagramFrame, type DiagramProps, usePhone, PhoneLabel } from "./Frame";
 
 type NId = "pak" | "punjab" | "haryana" | "up" | "mp" | "gujarat";
 
@@ -76,6 +76,8 @@ const N: Neighbour[] = [
   },
 ];
 
+const SHORT: Partial<Record<NId, string>> = { up: "UP", mp: "MP" };
+
 const NOTES: Record<string, string> = {
   Ganganagar: "Pakistan + Punjab. Konna (north end) and Hindumalkot (start of the Radcliffe line) are here.",
   Hanumangarh: "TWO states: Punjab + Haryana.",
@@ -99,8 +101,10 @@ const P = (lon: number, lat: number) => project(RAJ_FRAME, lon, lat);
 export default function BorderMap({ props }: DiagramProps) {
   const [nb, setNb] = useState<NId | null>((props?.neighbour as NId) ?? null);
   const [dist, setDist] = useState<string | null>((props?.district as string) ?? null);
+  const phone = usePhone();
   const active = N.find((n) => n.id === nb) ?? null;
   const neighboursOf = (d: string) => N.filter((n) => n.mapDistricts.includes(d));
+  const distShape = RAJ_DISTRICTS.find((d) => d.name === dist);
   const total = N.reduce((s, n) => s + n.km, 0);
 
   const fillOf = (d: string) => {
@@ -138,7 +142,11 @@ export default function BorderMap({ props }: DiagramProps) {
         )
       }
     >
-      <svg viewBox={`-30 -40 ${RAJ_FRAME.width + 60} ${RAJ_FRAME.height + 70}`} role="img" aria-label="Rajasthan border districts by neighbour">
+      <svg
+        viewBox={phone ? `-38 -58 ${RAJ_FRAME.width + 82} ${RAJ_FRAME.height + 92}` : `-30 -40 ${RAJ_FRAME.width + 60} ${RAJ_FRAME.height + 70}`}
+        role="img"
+        aria-label="Rajasthan border districts by neighbour"
+      >
         {RAJ_DISTRICTS.map((d) => (
           <path
             key={d.name}
@@ -156,7 +164,7 @@ export default function BorderMap({ props }: DiagramProps) {
             <title>{d.name}</title>
           </path>
         ))}
-        {RAJ_DISTRICTS.filter((d) => neighboursOf(d.name).length).map((d) => (
+        {(phone ? [] : RAJ_DISTRICTS.filter((d) => neighboursOf(d.name).length)).map((d) => (
           <text key={d.name} x={d.cx} y={d.cy} textAnchor="middle" className="svg-small" pointerEvents="none" style={{ fontSize: 9.5 }}>
             {d.name}
           </text>
@@ -174,16 +182,26 @@ export default function BorderMap({ props }: DiagramProps) {
                 setNb(on ? null : n.id);
               }}
             >
-              <rect x={-58} y={-15} width={116} height={30} rx={8} fill={on ? n.color : "var(--surface)"} stroke={n.color} strokeWidth={2} />
-              <text textAnchor="middle" y={-1} style={{ font: "700 11px var(--font)", fill: on ? "#fff" : "var(--ink)" }}>
-                {n.name}
+              <rect
+                x={phone ? -62 : -58}
+                y={phone ? -29 : -15}
+                width={phone ? 124 : 116}
+                height={phone ? 58 : 30}
+                rx={8}
+                fill={on ? n.color : "var(--surface)"}
+                stroke={n.color}
+                strokeWidth={2}
+              />
+              <text textAnchor="middle" y={phone ? -4 : -1} style={{ font: `700 ${phone ? 23 : 11}px var(--font)`, fill: on ? "#fff" : "var(--ink)" }}>
+                {phone ? (SHORT[n.id] ?? n.name) : n.name}
               </text>
-              <text textAnchor="middle" y={11} style={{ font: "600 10px var(--font)", fill: on ? "#fff" : "var(--ink-2)" }}>
+              <text textAnchor="middle" y={phone ? 21 : 11} style={{ font: `600 ${phone ? 22 : 10}px var(--font)`, fill: on ? "#fff" : "var(--ink-2)" }}>
                 {n.km.toLocaleString("en-IN")} km
               </text>
             </g>
           );
         })}
+        {phone && distShape && <PhoneLabel x={distShape.cx} y={distShape.cy + 26} text={distShape.name} left={-34} right={RAJ_FRAME.width + 40} />}
         <Compass x={RAJ_FRAME.width - 10} y={RAJ_FRAME.height - 40} />
       </svg>
       <div style={{ display: "flex", height: 26, borderRadius: 8, overflow: "hidden", marginTop: 8 }} role="group" aria-label="Boundary lengths">

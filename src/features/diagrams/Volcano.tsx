@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { DiagramFrame, type DiagramProps } from "./Frame";
+import { DiagramFrame, type DiagramProps, usePhone } from "./Frame";
 
 const PARTS = {
   magma: { name: "Magma", text: "Molten rock BELOW the surface (in a magma chamber)." },
@@ -19,6 +19,7 @@ type Part = keyof typeof PARTS;
 /** Cross-section of the crust with every intrusion labelled. */
 export default function Volcano({ props }: DiagramProps) {
   const [sel, setSel] = useState<Part | null>((props?.focus as Part) ?? null);
+  const phone = usePhone();
   const op = (p: Part) => (sel && sel !== p ? 0.35 : 1);
   const hit = (p: Part) => ({ className: "hot", onClick: () => setSel(p), style: { opacity: op(p) } });
 
@@ -50,33 +51,33 @@ export default function Volcano({ props }: DiagramProps) {
         {/* magma chamber */}
         <g {...hit("magma")}>
           <ellipse cx="202" cy="268" rx="90" ry="26" fill="var(--magma)" />
-          <text x="202" y="273" textAnchor="middle" className="svg-label" style={{ fill: "#fff", stroke: "none" }}>
+          <text x="202" y="273" textAnchor="middle" className="svg-label" style={{ fill: "#fff", stroke: "none", fontSize: phone ? 22 : undefined }}>
             MAGMA
           </text>
         </g>
         {/* lava flow */}
         <g {...hit("lava")}>
           <path d="M200,38 Q240,60 260,95 Q275,108 300,110 L280,110 Q250,90 215,50Z" fill="var(--lava)" />
-          <text x="268" y="62" className="svg-label">
+          <text x="268" y="62" className="svg-label" style={{ fontSize: phone ? 22 : undefined }}>
             LAVA
           </text>
         </g>
         {/* sill */}
         <g {...hit("sill")}>
           <rect x="210" y="186" width="160" height="9" rx="4" fill="var(--magma)" />
-          <text x="378" y="194" className="svg-label">
-            SILL (flat, between layers)
+          <text x="378" y={phone ? 198 : 194} className="svg-label" style={{ fontSize: phone ? 22 : undefined }}>
+            {phone ? "SILL (flat)" : "SILL (flat, between layers)"}
           </text>
         </g>
         {/* dyke */}
         <g {...hit("dyke")}>
           <path d="M120,255 L130,255 L118,120 L108,120Z" fill="var(--magma)" />
           <path d="M130,255 L200,255" stroke="var(--magma)" strokeWidth={8} />
-          <text x="20" y="160" className="svg-label">
+          <text x={phone ? 10 : 20} y="160" className="svg-label" style={{ fontSize: phone ? 22 : undefined }}>
             DYKE
           </text>
-          <text x="20" y="175" className="svg-small">
-            (vertical, cuts across)
+          <text x={phone ? 10 : 20} y={phone ? 184 : 175} className="svg-small" style={{ fontSize: phone ? 21 : undefined }}>
+            {phone ? "upright" : "(vertical, cuts across)"}
           </text>
         </g>
         {/* lava plateau */}
@@ -85,14 +86,14 @@ export default function Volcano({ props }: DiagramProps) {
             <rect key={i} x="430" y={72 + i * 13} width="160" height="13" fill={i % 2 ? "#3f3a36" : "#55504a"} />
           ))}
           <path d="M470,110 L474,110 L472,250 L468,250Z M530,110 L534,110 L532,250 L528,250Z" fill="var(--magma)" />
-          <text x="510" y="62" textAnchor="middle" className="svg-label">
-            LAVA PLATEAU (basalt)
+          <text x="510" y="62" textAnchor="middle" className="svg-label" style={{ fontSize: phone ? 21 : undefined }}>
+            {phone ? "LAVA PLATEAU" : "LAVA PLATEAU (basalt)"}
           </text>
-          <text x="510" y="135" textAnchor="middle" className="svg-small">
+          <text x={phone ? 501 : 510} y={phone ? 142 : 135} textAnchor="middle" className="svg-small" style={{ fontSize: phone ? 21 : undefined }}>
             fissures
           </text>
         </g>
-        <text x="8" y="105" className="svg-small">
+        <text x="8" y="105" className="svg-small" style={{ fontSize: phone ? 21 : undefined }}>
           surface
         </text>
       </svg>

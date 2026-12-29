@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { DiagramFrame, type DiagramProps } from "./Frame";
+import { DiagramFrame, type DiagramProps, usePhone } from "./Frame";
 
 interface Line {
   lat: number;
@@ -39,6 +39,7 @@ const halfW = (lat: number) => R * Math.cos((lat * Math.PI) / 180);
 export default function GlobeLines(_: DiagramProps) {
   const [sel, setSel] = useState<string>("");
   const [zones, setZones] = useState(true);
+  const phone = usePhone();
   const line = LINES.find((l) => l.name === sel);
   const zone = ZONES.find((z) => z.name === sel);
 
@@ -69,7 +70,7 @@ export default function GlobeLines(_: DiagramProps) {
         )
       }
     >
-      <svg viewBox="0 0 600 290" role="img" aria-label="Globe with the main latitudes">
+      <svg viewBox={phone ? "0 -6 600 296" : "0 0 600 290"} role="img" aria-label="Globe with the main latitudes">
         <defs>
           <clipPath id="globe-clip">
             <circle cx={CX} cy={CY} r={R} />
@@ -110,17 +111,24 @@ export default function GlobeLines(_: DiagramProps) {
               strokeDasharray={Math.abs(l.lat) === 66.5 ? "6 4" : undefined}
             />
             <line x1={CX + halfW(l.lat)} x2={330} y1={yOf(l.lat)} y2={yOf(l.lat)} stroke="var(--line)" strokeDasharray="2 3" />
-            <text x={336} y={yOf(l.lat) + 4} className="svg-label">
-              {l.name}
+            <text x={336} y={yOf(l.lat) + (phone ? 7 : 4)} className="svg-label" style={{ fontSize: phone ? 20 : undefined }}>
+              {phone ? l.name.replace("Tropic of ", "") : l.name}
             </text>
           </g>
         ))}
         {[90, -90].map((lat) => (
-          <text key={lat} x={CX} y={lat > 0 ? CY - R - 6 : CY + R + 16} textAnchor="middle" className="svg-small">
+          <text
+            key={lat}
+            x={CX}
+            y={lat > 0 ? CY - R - (phone ? 4 : 6) : CY + R + (phone ? 20 : 16)}
+            textAnchor="middle"
+            className="svg-small"
+            style={{ fontSize: phone ? 20 : undefined }}
+          >
             {lat > 0 ? "N Pole" : "S Pole"}
           </text>
         ))}
-        <text x={CX + 24} y={yOf(27)} className="svg-small" style={{ fontWeight: 700 }}>
+        <text x={CX + 24} y={yOf(27)} className="svg-small" style={{ fontWeight: 700, fontSize: phone ? 20 : undefined }}>
           ← Rajasthan
         </text>
       </svg>

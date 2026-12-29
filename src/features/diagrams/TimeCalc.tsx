@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { DiagramFrame, type DiagramProps } from "./Frame";
+import { DiagramFrame, type DiagramProps, usePhone } from "./Frame";
 
 const IST = 82.5;
 const PLACES = [
@@ -38,6 +38,7 @@ const clock = (minutesFromMidnight: number) => {
 export default function TimeCalc({ props }: DiagramProps) {
   const start = PLACES.find((p) => p.id === props?.place)?.lon ?? 69.5;
   const [lon, setLon] = useState(start);
+  const phone = usePhone();
   const diffDeg = IST - lon;
   const diffMin = diffDeg * 4;
   const raj = (78 + 17 / 60 - 69.5) * 4;
@@ -61,36 +62,50 @@ export default function TimeCalc({ props }: DiagramProps) {
         </div>
       }
     >
-      <svg viewBox={`0 0 ${W} 150`} role="img" aria-label="Longitude ruler with IST meridian">
-        <rect x={X(68 + 7 / 60)} y={40} width={X(97 + 25 / 60) - X(68 + 7 / 60)} height={22} rx={6} fill="var(--surface-2)" stroke="var(--line)" />
-        <text x={X(90)} y={55} textAnchor="middle" className="svg-small">
-          India 68°7' - 97°25' E
+      <svg viewBox={phone ? `0 -6 ${W} 156` : `0 0 ${W} 150`} role="img" aria-label="Longitude ruler with IST meridian">
+        <rect
+          x={X(68 + 7 / 60)}
+          y={phone ? 34 : 40}
+          width={X(97 + 25 / 60) - X(68 + 7 / 60)}
+          height={phone ? 30 : 22}
+          rx={6}
+          fill="var(--surface-2)"
+          stroke="var(--line)"
+        />
+        <text x={X(90)} y={phone ? 56 : 55} textAnchor="middle" className="svg-small" style={{ fontSize: phone ? 20 : undefined }}>
+          {phone ? "India 68°7' - 97°25'" : "India 68°7' - 97°25' E"}
         </text>
-        <rect x={X(69.5)} y={40} width={X(78 + 17 / 60) - X(69.5)} height={22} rx={6} fill="var(--accent)" opacity={0.75} />
-        <text x={(X(69.5) + X(78.28)) / 2} y={55} textAnchor="middle" className="svg-label" style={{ fill: "#fff", stroke: "none" }}>
-          Rajasthan 8°47'
+        <rect x={X(69.5)} y={phone ? 34 : 40} width={X(78 + 17 / 60) - X(69.5)} height={phone ? 30 : 22} rx={6} fill="var(--accent)" opacity={0.75} />
+        <text
+          x={(X(69.5) + X(78.28)) / 2}
+          y={phone ? 56 : 55}
+          textAnchor="middle"
+          className="svg-label"
+          style={{ fill: "#fff", stroke: "none", fontSize: phone ? 21 : undefined }}
+        >
+          {phone ? "Raj 8°47'" : "Rajasthan 8°47'"}
         </text>
         <line x1={X(IST)} x2={X(IST)} y1={22} y2={80} stroke="var(--bad)" strokeWidth={2.5} />
-        <text x={X(IST)} y={16} textAnchor="middle" className="svg-label" style={{ fill: "var(--bad)" }}>
+        <text x={X(IST)} y={16} textAnchor="middle" className="svg-label" style={{ fill: "var(--bad)", fontSize: phone ? 21 : undefined }}>
           IST 82°30'
         </text>
         {[68, 72, 76, 80, 84, 88, 92, 96].map((l) => (
           <g key={l}>
             <line x1={X(l)} x2={X(l)} y1={66} y2={72} stroke="var(--ink-3)" />
-            <text x={X(l)} y={86} textAnchor="middle" className="svg-small">
+            <text x={X(l)} y={phone ? 90 : 86} textAnchor="middle" className="svg-small" style={{ fontSize: phone ? 20 : undefined }}>
               {l}°
             </text>
           </g>
         ))}
         <g transform={`translate(${X(lon)},0)`}>
-          <line y1={30} y2={100} stroke="var(--ink)" strokeWidth={2} />
-          <circle cy={100} r={7} fill="var(--ink)" />
+          <line y1={30} y2={phone ? 106 : 100} stroke="var(--ink)" strokeWidth={2} />
+          <circle cy={phone ? 106 : 100} r={7} fill="var(--ink)" />
         </g>
-        <text x={20} y={130} className="svg-small">
-          ← WEST: sun rises later, clock “behind”
+        <text x={phone ? 6 : 20} y={phone ? 140 : 130} className="svg-small" style={{ fontSize: phone ? 21 : undefined }}>
+          {phone ? "← West: sun later" : "← WEST: sun rises later, clock “behind”"}
         </text>
-        <text x={W - 20} y={130} textAnchor="end" className="svg-small">
-          EAST: sun rises earlier →
+        <text x={W - (phone ? 6 : 20)} y={phone ? 140 : 130} textAnchor="end" className="svg-small" style={{ fontSize: phone ? 21 : undefined }}>
+          {phone ? "East: sun earlier →" : "EAST: sun rises earlier →"}
         </text>
       </svg>
       <input type="range" min={L0 + 1} max={L1 - 1} step={1 / 60} value={lon} onChange={(e) => setLon(Number(e.target.value))} aria-label="Longitude" />

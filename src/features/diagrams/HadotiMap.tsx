@@ -136,13 +136,13 @@ export default function HadotiMap({ props }: DiagramProps) {
             <path key={c} d={`M${300 - k * 6},${136 + k * 23} H600 V${159 + k * 23} H${294 - k * 6}Z`} fill={c} />
           ))}
           <line x1={302} y1={88} x2={264} y2={250} stroke="var(--bad)" strokeWidth={4} strokeDasharray="9 5" />
-          <text x={130} y={32} textAnchor="middle" className="svg-label">
-            ARAVALLI (older, folded)
+          <text x={130} y={32} textAnchor="middle" className="svg-label" style={{ fontSize: phone ? 22 : undefined }}>
+            {phone ? "ARAVALLI (old)" : "ARAVALLI (older, folded)"}
           </text>
-          <text x={460} y={124} textAnchor="middle" className="svg-label">
-            VINDHYAN / HADOTI (flat layers)
+          <text x={460} y={124} textAnchor="middle" className="svg-label" style={{ fontSize: phone ? 22 : undefined }}>
+            {phone ? "HADOTI (flat layers)" : "VINDHYAN / HADOTI (flat layers)"}
           </text>
-          <text x={312} y={82} className="svg-label" style={{ fill: "var(--bad)" }}>
+          <text x={312} y={82} className="svg-label" style={{ fill: "var(--bad)", fontSize: phone ? 22 : undefined }}>
             Great Boundary Fault
           </text>
         </svg>

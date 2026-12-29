@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { RAJ_DISTRICTS, RAJ_FRAME } from "@/content/geo/maps.generated";
 import { project } from "@/content/geo/types";
-import { DiagramFrame, Seg, type DiagramProps } from "./Frame";
+import { DiagramFrame, Seg, type DiagramProps, usePhone, PhoneLabel, PickChips } from "./Frame";
 
 type Kind = "dune" | "water" | "rann" | "time" | "other";
 
@@ -71,6 +71,7 @@ const QUIZ = PLACES.filter((p) => p.id !== "cazri");
 /** Where the desert's exam places are: dunes, the Lathi series, Ranns, fossils, oases, ranges. */
 export default function DesertPlaces({ props }: DiagramProps) {
   const [mode, setMode] = useState<Mode>("explore");
+  const phone = usePhone();
   const [sel, setSel] = useState<string | null>(props?.show === "lathi" ? "mohangarh" : ((props?.show as string) ?? null));
   const [ask, setAsk] = useState(() => QUIZ[Math.floor(Math.random() * QUIZ.length)]!);
   const [got, setGot] = useState<string | null>(null);
@@ -84,6 +85,9 @@ export default function DesertPlaces({ props }: DiagramProps) {
     setGot(p.id);
     setScore((s) => ({ right: s.right + (p.id === ask.id ? 1 : 0), total: s.total + 1 }));
   };
+
+  /** the one name shown on a phone map */
+  const shown = PLACES.find((p) => p.id === (mode === "quiz" ? got && ask.id : sel));
 
   return (
     <DiagramFrame
@@ -150,8 +154,8 @@ export default function DesertPlaces({ props }: DiagramProps) {
           return (
             <g key={p.id} className="hot" transform={`translate(${x},${y})`} onClick={() => tap(p)}>
               <circle r={13} fill="transparent" />
-              <circle r={on ? 8 : 6} fill={wrong ? "var(--bad)" : COLOR[p.kind]} stroke="var(--surface)" strokeWidth={2} />
-              {(mode === "explore" || (got && (p.id === ask.id || p.id === got))) && (
+              <circle r={(on ? 8 : 6) + (phone ? 2 : 0)} fill={wrong ? "var(--bad)" : COLOR[p.kind]} stroke="var(--surface)" strokeWidth={2} />
+              {!phone && (mode === "explore" || (got && (p.id === ask.id || p.id === got))) && (
                 <text
                   x={(LABEL[p.id] ?? [9])[0]}
                   y={(LABEL[p.id] ?? [9, 4])[1]}
@@ -165,7 +169,11 @@ export default function DesertPlaces({ props }: DiagramProps) {
             </g>
           );
         })}
+        {phone && shown && <PhoneLabel x={P(shown.lon, shown.lat)[0]} y={P(shown.lon, shown.lat)[1] - 6} text={shown.name} left={X0 - 6} right={X1 + 6} />}
       </svg>
+      {phone && mode === "explore" && (
+        <PickChips items={PLACES.map((p) => [p.id, p.name] as [string, string])} value={sel} onPick={setSel} colors={PLACES.map((p) => COLOR[p.kind])} />
+      )}
       <div className="row" style={{ marginTop: 6, gap: 12 }}>
         {LEGEND.map(([k, t]) => (
           <span key={k} className="faint" style={{ display: "inline-flex", alignItems: "center", gap: 4 }}>

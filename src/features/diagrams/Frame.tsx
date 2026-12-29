@@ -39,6 +39,18 @@ export function Seg<T extends string>(p: { value: T; options: [T, string][]; onC
 
 /** Small compass so every map/section shows which way is north / west. */
 export function Compass({ x, y, size = 22 }: { x: number; y: number; size?: number }) {
+  const phone = usePhone();
+  // On a phone the N goes inside the circle, big enough to read.
+  if (phone)
+    return (
+      <g transform={`translate(${x},${y})`} aria-hidden>
+        <circle r={24} fill="var(--surface)" stroke="var(--line)" />
+        <path d="M0,-21 L8,-7 L-8,-7Z" fill="var(--accent)" />
+        <text y={14} textAnchor="middle" className="svg-small" style={{ fontWeight: 700, fontSize: 22 }}>
+          N
+        </text>
+      </g>
+    );
   return (
     <g transform={`translate(${x},${y})`} aria-hidden>
       <circle r={size} fill="var(--surface)" stroke="var(--line)" />

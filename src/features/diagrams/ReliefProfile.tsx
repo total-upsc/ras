@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { DiagramFrame, type DiagramProps } from "./Frame";
+import { DiagramFrame, type DiagramProps, usePhone } from "./Frame";
 
 type Zone = "desert" | "aravalli" | "plain" | "hadoti";
 
@@ -53,6 +53,7 @@ const GROUND =
 /** One walk across Rajasthan, west to south-east: land steps up from desert to hills, down to the plain, up to the plateau. */
 export default function ReliefProfile(_: DiagramProps) {
   const [sel, setSel] = useState<Zone | null>(null);
+  const phone = usePhone();
   const z = sel ? Z[sel] : null;
 
   return (
@@ -84,23 +85,23 @@ export default function ReliefProfile(_: DiagramProps) {
         {(Object.keys(Z) as Zone[]).map((k) => (
           <g key={k} className="hot" onClick={() => setSel((x) => (x === k ? null : k))}>
             <rect x={Z[k].x0} y={20} width={Z[k].x1 - Z[k].x0} height={280} fill="transparent" />
-            <text x={(Z[k].x0 + Z[k].x1) / 2} y={200} textAnchor="middle" className="svg-label">
-              {Z[k].name}
+            <text x={(Z[k].x0 + Z[k].x1) / 2} y={200} textAnchor="middle" className="svg-label" style={{ fontSize: phone ? 20 : undefined }}>
+              {phone ? (k === "plain" ? "E. plain" : k === "hadoti" ? "Hadoti" : Z[k].name) : Z[k].name}
             </text>
             {/* rain bar */}
             <rect x={(Z[k].x0 + Z[k].x1) / 2 - 14} y={290 - Z[k].rain * 0.6} width={28} height={Z[k].rain * 0.6} rx={3} fill="var(--info)" opacity={0.8} />
           </g>
         ))}
-        <text x={300} y={36} textAnchor="middle" className="svg-small">
+        <text x={300} y={phone ? 38 : 36} textAnchor="middle" className="svg-small" style={{ fontSize: phone ? 20 : undefined }}>
           Guru Shikhar 1,722 m
         </text>
-        <text x={6} y={14} className="svg-small">
+        <text x={6} y={phone ? 17 : 14} className="svg-small" style={{ fontSize: phone ? 20 : undefined }}>
           WEST
         </text>
-        <text x={594} y={14} textAnchor="end" className="svg-small">
-          EAST / SOUTH-EAST
+        <text x={594} y={phone ? 17 : 14} textAnchor="end" className="svg-small" style={{ fontSize: phone ? 20 : undefined }}>
+          {phone ? "SOUTH-EAST" : "EAST / SOUTH-EAST"}
         </text>
-        <text x={6} y={240} className="svg-small">
+        <text x={6} y={phone ? 246 : 240} className="svg-small" style={{ fontSize: phone ? 20 : undefined }}>
           Blue bars = rain
         </text>
         <path d="M200,150 L60,175" stroke="var(--info)" strokeWidth={2} markerEnd="url(#arr)" />
@@ -109,8 +110,8 @@ export default function ReliefProfile(_: DiagramProps) {
             <path d="M0,0 L8,4 L0,8 Z" fill="var(--info)" />
           </marker>
         </defs>
-        <text x={70} y={150} className="svg-small" style={{ fill: "var(--info)" }}>
-          Luni → Rann of Kutch
+        <text x={phone ? 14 : 70} y={phone ? 140 : 150} className="svg-small" style={{ fill: "var(--info)", fontSize: phone ? 20 : undefined }}>
+          {phone ? "Luni → Kutch" : "Luni → Rann of Kutch"}
         </text>
       </svg>
     </DiagramFrame>

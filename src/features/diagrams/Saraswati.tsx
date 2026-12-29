@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { INDIA_FRAME, INDIA_RIVERS, INDIA_STATES } from "@/content/geo/maps.generated";
 import { project } from "@/content/geo/types";
-import { Compass, DiagramFrame, Seg, type DiagramProps } from "./Frame";
+import { Compass, DiagramFrame, Seg, type DiagramProps, usePhone } from "./Frame";
 
 type Phase = "before" | "after";
 
@@ -48,6 +48,7 @@ const at = (lon: number, lat: number) => project(INDIA_FRAME, lon, lat);
 export default function Saraswati({ props }: DiagramProps) {
   const [phase, setPhase] = useState<Phase>(props?.phase === "after" ? "after" : "before");
   const before = phase === "before";
+  const phone = usePhone();
   const scale = (x1 - x0) / 600;
   const [kx, ky] = at(74.13, 29.47);
   const [px, py] = at(81.88, 25.43);
@@ -129,24 +130,24 @@ export default function Saraswati({ props }: DiagramProps) {
           style={{ transition: "all .6s" }}
         />
         <g style={{ font: `600 ${12 * scale}px var(--font)` }}>
-          <text {...xy(at(71.2, 28.1))} className="svg-label" style={{ fontSize: 13 * scale, fill: before ? "var(--tethys)" : "#8a6a2c" }}>
+          <text {...xy(at(71.2, 28.1))} className="svg-label" style={{ fontSize: (phone ? 22 : 13) * scale, fill: before ? "var(--tethys)" : "#8a6a2c" }}>
             {before ? "SARASWATI" : "Ghaggar (dry)"}
           </text>
-          <text {...xy(at(75.0, 31.4))} className="svg-label" style={{ fontSize: 11 * scale }}>
-            Sutlej {before ? "" : "← west"}
+          <text {...xy(at(75.0, 31.4))} className="svg-label" style={{ fontSize: (phone ? 21 : 11) * scale }}>
+            Sutlej {before ? "" : phone ? "←" : "← west"}
           </text>
-          <text {...xy(at(78.0, 29.6))} className="svg-label" style={{ fontSize: 11 * scale }}>
-            Yamuna {before ? "" : "→ east"}
+          <text {...xy(at(78.0, 29.6))} className="svg-label" style={{ fontSize: (phone ? 21 : 11) * scale }}>
+            Yamuna {before ? "" : phone ? "→" : "→ east"}
           </text>
-          <text {...xy(at(70.4, 30.6))} className="svg-label" style={{ fontSize: 11 * scale }}>
+          <text {...xy(at(70.4, 30.6))} className="svg-label" style={{ fontSize: (phone ? 21 : 11) * scale }}>
             Indus
           </text>
-          <text {...xy(at(73.0, 26.0))} className="svg-label" style={{ fontSize: 12 * scale, opacity: 0.6 }}>
+          <text {...xy(at(73.0, 26.0))} className="svg-label" style={{ fontSize: (phone ? 21 : 12) * scale, opacity: 0.6 }}>
             RAJASTHAN
           </text>
         </g>
         <circle cx={kx} cy={ky} r={5 * scale} fill="var(--accent)" stroke="var(--surface)" strokeWidth={1.5 * scale} />
-        <text x={kx + 7 * scale} y={ky + 14 * scale} className="svg-label" style={{ fontSize: 11 * scale }}>
+        <text x={kx + 7 * scale} y={ky + (phone ? 20 : 14) * scale} className="svg-label" style={{ fontSize: (phone ? 21 : 11) * scale }}>
           Kalibangan
         </text>
         {px < x1 && (

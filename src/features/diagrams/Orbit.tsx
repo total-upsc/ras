@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { DiagramFrame, type DiagramProps } from "./Frame";
+import { DiagramFrame, type DiagramProps, usePhone } from "./Frame";
 
 type DateId = "jun" | "sep" | "dec" | "mar";
 
@@ -31,6 +31,7 @@ const TILT = 23.5;
 /** The Earth at its 4 key dates. The axis always points the same way; that tilt makes the seasons. */
 export default function Orbit({ props }: DiagramProps) {
   const [sel, setSel] = useState<DateId>((props?.date as DateId) ?? "jun");
+  const phone = usePhone();
   const d = DATES[sel];
 
   return (
@@ -46,10 +47,10 @@ export default function Orbit({ props }: DiagramProps) {
         </span>
       }
     >
-      <svg viewBox="0 -24 600 350" role="img" aria-label="Earth orbit around the sun">
+      <svg viewBox={`0 -24 600 ${phone ? 362 : 350}`} role="img" aria-label="Earth orbit around the sun">
         <ellipse cx={300} cy={150} rx={180} ry={100} fill="none" stroke="var(--line)" strokeWidth={2} strokeDasharray="5 5" />
         <circle cx={300} cy={150} r={30} fill="#f6c343" />
-        <text x={300} y={155} textAnchor="middle" className="svg-label" style={{ stroke: "none" }}>
+        <text x={300} y={155} textAnchor="middle" className="svg-label" style={{ stroke: "none", fontSize: phone ? 21 : undefined }}>
           SUN
         </text>
         {(Object.keys(DATES) as DateId[]).map((id) => {
@@ -63,14 +64,16 @@ export default function Orbit({ props }: DiagramProps) {
               <path d={`M0,${-(on ? 26 : 22)} A${on ? 26 : 22},${on ? 26 : 22} 0 0 1 0,${on ? 26 : 22} Z`} fill="#8fc4ea" transform={`rotate(${angle})`} />
               {/* axis, always tilted the same way (north leans to the left/top-right in this drawing) */}
               <line x1={0} y1={-34} x2={0} y2={34} stroke="var(--bad)" strokeWidth={2} transform={`rotate(${TILT})`} />
-              <text y={p.y < 150 ? -40 : 48} textAnchor="middle" className="svg-label">
+              <text y={p.y < 150 ? -40 : 48} textAnchor="middle" className="svg-label" style={{ fontSize: phone ? 22 : undefined }}>
                 {p.label}
               </text>
             </g>
           );
         })}
-        <text x={10} y={318} className="svg-small">
-          Red line = Earth's axis, tilted 23½° and always pointing the same way. Lit half faces the sun.
+        <text x={10} y={phone ? 330 : 318} className="svg-small" style={{ fontSize: phone ? 21 : undefined }}>
+          {phone
+            ? "Red line = axis, always tilted 23½° this way"
+            : "Red line = Earth's axis, tilted 23½° and always pointing the same way. Lit half faces the sun."}
         </text>
       </svg>
     </DiagramFrame>

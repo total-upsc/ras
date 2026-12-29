@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { DiagramFrame, type DiagramProps } from "./Frame";
+import { DiagramFrame, type DiagramProps, usePhone } from "./Frame";
 
 type Form = "sill" | "phacolith" | "laccolith" | "batholith";
 const FORMS: Record<Form, [string, string]> = {
@@ -12,6 +12,7 @@ const FORMS: Record<Form, [string, string]> = {
 /** Intrusive forms: magma that cooled under the ground, with the Abu batholith. */
 export default function MagmaForms({ props }: DiagramProps) {
   const [sel, setSel] = useState<Form | null>((props?.show as Form) ?? null);
+  const phone = usePhone();
   const part = (f: Form) => ({
     className: "hot",
     onClick: () => setSel((s) => (s === f ? null : f)),
@@ -60,12 +61,12 @@ export default function MagmaForms({ props }: DiagramProps) {
             ["batholith", 300, 250],
           ] as [Form, number, number][]
         ).map(([f, x, y]) => (
-          <text key={f} x={x} y={y} textAnchor="middle" className="svg-label" pointerEvents="none">
+          <text key={f} x={x} y={y} textAnchor="middle" className="svg-label" pointerEvents="none" style={{ fontSize: phone ? 22 : undefined }}>
             {FORMS[f][0]}
             {f === "batholith" ? " (Abu block)" : ""}
           </text>
         ))}
-        <text x={8} y={26} className="svg-small">
+        <text x={8} y={26} className="svg-small" style={{ fontSize: phone ? 21 : undefined }}>
           ground surface
         </text>
       </svg>

@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { DiagramFrame, Seg, type DiagramProps } from "./Frame";
+import { DiagramFrame, Seg, type DiagramProps, usePhone } from "./Frame";
 
 const PEAKS: [string, number, string][] = [
   ["Guru Shikhar", 1722, "Sirohi"],
@@ -26,6 +26,9 @@ export default function PeakChart(_: DiagramProps) {
   const [done, setDone] = useState<string[]>([]);
   const [slips, setSlips] = useState(0);
   const [wrong, setWrong] = useState<string | null>(null);
+  const phone = usePhone();
+  const bx = phone ? 160 : 126;
+  const bw = phone ? 220 : 330;
   const over = done.length === game.order.length;
 
   const tap = (name: string) => {
@@ -81,11 +84,11 @@ export default function PeakChart(_: DiagramProps) {
         <svg viewBox="0 0 600 300" role="img" aria-label="Heights of the highest peaks in metres">
           {PEAKS.map(([name, h, where], i) => (
             <g key={name} transform={`translate(0,${6 + i * 29})`}>
-              <text x={118} y={15} textAnchor="end" className="svg-label">
+              <text x={bx - 8} y={phone ? 19 : 15} textAnchor="end" className="svg-label" style={{ fontSize: phone ? 20 : undefined }}>
                 {name}
               </text>
-              <rect x={126} y={2} width={(h / 1722) * 330} height={19} rx={5} fill={where === "Sirohi" ? "var(--accent)" : "var(--aravalli)"} />
-              <text x={132 + (h / 1722) * 330} y={16} className="svg-small">
+              <rect x={bx} y={2} width={(h / 1722) * bw} height={phone ? 22 : 19} rx={5} fill={where === "Sirohi" ? "var(--accent)" : "var(--aravalli)"} />
+              <text x={bx + 6 + (h / 1722) * bw} y={phone ? 19 : 16} className="svg-small" style={{ fontSize: phone ? 20 : undefined }}>
                 {h.toLocaleString("en-IN")} m · {where}
               </text>
             </g>

@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { DiagramFrame, type DiagramProps } from "./Frame";
+import { DiagramFrame, type DiagramProps, usePhone } from "./Frame";
 
 type Part = "dhora" | "talli" | "thali" | "khadin" | "rann";
 
@@ -20,6 +20,7 @@ const PARTS: Record<Part, { name: string; note: string }> = {
 /** A walk through desert landforms: dune, playa, upland, khadin and rann, with how each works. */
 export default function DesertSection({ props }: DiagramProps) {
   const [sel, setSel] = useState<Part | null>((props?.show as Part) ?? null);
+  const phone = usePhone();
   const on = (p: Part) => (sel === null || sel === p ? 1 : 0.35);
   const hit = (p: Part) => ({ className: "hot", onClick: () => setSel((s) => (s === p ? null : p)) });
 
@@ -42,7 +43,7 @@ export default function DesertSection({ props }: DiagramProps) {
         {/* Thali: raised sandy upland, far left */}
         <g {...hit("thali")} opacity={on("thali")}>
           <path d="M0,200 L0,120 C30,116 80,116 110,122 L130,200Z" fill="#e6c98a" stroke="#a87a2c" />
-          <text x={55} y={112} textAnchor="middle" className="svg-label">
+          <text x={55} y={phone ? 110 : 112} textAnchor="middle" className="svg-label" style={{ fontSize: phone ? 22 : undefined }}>
             Thali
           </text>
         </g>
@@ -50,15 +51,15 @@ export default function DesertSection({ props }: DiagramProps) {
         <g {...hit("dhora")} opacity={on("dhora")}>
           <path d="M130,200 C150,150 175,110 195,110 C215,112 230,160 245,200Z" fill="#e3b765" stroke="#a87a2c" />
           <path d="M275,200 C290,160 310,130 325,128 C345,130 355,170 365,200Z" fill="#e3b765" stroke="#a87a2c" />
-          <text x={195} y={102} textAnchor="middle" className="svg-label">
+          <text x={195} y={phone ? 104 : 102} textAnchor="middle" className="svg-label" style={{ fontSize: phone ? 22 : undefined }}>
             Dhora
           </text>
         </g>
         <g {...hit("talli")} opacity={on("talli")}>
           <path d="M240,200 C248,190 268,190 278,200Z" fill="#9cc8e8" stroke="#5b8fb5" />
           <rect x={235} y={180} width={50} height={22} fill="transparent" />
-          <text x={260} y={178} textAnchor="middle" className="svg-label">
-            Talli / playa
+          <text x={260} y={phone ? 176 : 178} textAnchor="middle" className="svg-label" style={{ fontSize: phone ? 22 : undefined }}>
+            {phone ? "Talli" : "Talli / playa"}
           </text>
         </g>
         {/* Khadin */}
@@ -70,10 +71,10 @@ export default function DesertSection({ props }: DiagramProps) {
             <circle key={x} cx={x} cy={184} r={4} fill="#4f8a3c" />
           ))}
           <path d="M375,150 L430,176" stroke="var(--info)" strokeWidth={2} markerEnd="url(#ds-arr)" />
-          <text x={420} y={140} textAnchor="middle" className="svg-label">
+          <text x={420} y={140} textAnchor="middle" className="svg-label" style={{ fontSize: phone ? 22 : undefined }}>
             Khadin
           </text>
-          <text x={488} y={168} className="svg-small">
+          <text x={phone ? 474 : 488} y={168} className="svg-small" style={{ fontSize: phone ? 21 : undefined }}>
             bund
           </text>
         </g>
@@ -88,11 +89,11 @@ export default function DesertSection({ props }: DiagramProps) {
             <path key={x} d={`M${x},192 L${x},170`} stroke="#e08a1e" strokeWidth={1.6} markerEnd="url(#ds-arr2)" />
           ))}
           <circle cx={620} cy={150} r={12} fill="#f6c343" />
-          <text x={570} y={140} textAnchor="middle" className="svg-label">
-            Rann / Tat
+          <text x={phone ? 560 : 570} y={140} textAnchor="middle" className="svg-label" style={{ fontSize: phone ? 22 : undefined }}>
+            {phone ? "Rann" : "Rann / Tat"}
           </text>
-          <text x={504} y={246} className="svg-small">
-            salty ground water
+          <text x={504} y={246} className="svg-small" style={{ fontSize: phone ? 21 : undefined }}>
+            {phone ? "salt water" : "salty ground water"}
           </text>
         </g>
         <defs>

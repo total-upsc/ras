@@ -2,7 +2,7 @@ import { useState } from "react";
 import { RAJ_DISTRICTS, RAJ_FRAME } from "@/content/geo/maps.generated";
 import { DISTRICT_REGION, type RegionId } from "@/content/geo/rajasthan";
 import { project } from "@/content/geo/types";
-import { Compass, DiagramFrame, Seg, type DiagramProps } from "./Frame";
+import { Compass, DiagramFrame, Seg, type DiagramProps, usePhone, PickChips } from "./Frame";
 
 type Mode = "four" | "mishra" | "desert";
 type Measure = "area" | "people";
@@ -82,6 +82,7 @@ export default function DivisionsMap({ props }: DiagramProps) {
   const [measure, setMeasure] = useState<Measure>((props?.measure as Measure) ?? "area");
   const [sel, setSel] = useState<RegionId | null>(null);
   const [part, setPart] = useState<Part | null>(null);
+  const phone = usePhone();
 
   const fill = (d: string) => {
     const r = DISTRICT_REGION[d];
@@ -170,8 +171,8 @@ export default function DivisionsMap({ props }: DiagramProps) {
           MISHRA.map(([lon, lat, t]) => {
             const [x, y] = project(RAJ_FRAME, lon, lat);
             return (
-              <text key={t} x={x} y={y} textAnchor="middle" className="svg-label" style={{ fontSize: 12 }}>
-                {t}
+              <text key={t} x={x} y={y} textAnchor="middle" className="svg-label" style={{ fontSize: phone ? 30 : 12, strokeWidth: phone ? 7 : undefined }}>
+                {phone ? t.split(" ")[0] : t}
               </text>
             );
           })}
@@ -180,13 +181,38 @@ export default function DivisionsMap({ props }: DiagramProps) {
             const pos: Record<RegionId, [number, number]> = { thar: [71.6, 27.6], aravalli: [73.75, 25.2], plain: [76.4, 26.9], hadoti: [76.0, 24.8] };
             const [x, y] = project(RAJ_FRAME, pos[r][0], pos[r][1]);
             return (
-              <text key={r} x={x} y={y} textAnchor="middle" className="svg-label" pointerEvents="none">
+              <text
+                key={r}
+                x={x}
+                y={y}
+                textAnchor="middle"
+                className="svg-label"
+                pointerEvents="none"
+                style={{ fontSize: phone ? 24 : undefined, strokeWidth: phone ? 6 : undefined }}
+              >
                 {FOUR[r][measure]}%
               </text>
             );
           })}
         <Compass x={RAJ_FRAME.width - 20} y={30} />
       </svg>
+      {phone && mode === "mishra" && (
+        <div style={{ display: "grid", gridTemplateColumns: "1fr", gap: 4, marginTop: 8, fontSize: "0.9rem" }}>
+          {MISHRA.map(([, , t]) => (
+            <span key={t}>
+              <strong>{t.split(" ")[0]}</strong> {t.split(" ").slice(1).join(" ")}
+            </span>
+          ))}
+        </div>
+      )}
+      {phone && mode === "desert" && (
+        <PickChips
+          items={(Object.keys(PARTS) as Part[]).map((k) => [k, PARTS[k].name] as [Part, string])}
+          value={part}
+          onPick={setPart}
+          colors={(Object.keys(PARTS) as Part[]).map((k) => PARTS[k].color)}
+        />
+      )}
       {mode === "four" && (
         <>
           <div className="row" style={{ marginTop: 8 }}>

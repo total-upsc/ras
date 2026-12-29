@@ -186,7 +186,7 @@ function Winter() {
         <path d="M0,95 Q60,70 118,100 T122,190 Q60,205 0,185Z" fill="var(--sea)" />
         <path d="M385,70 L430,30 L470,64 L510,24 L560,62 L600,36 V84 H385Z" fill="#b9c4cc" stroke="var(--ink-3)" />
         <path d="M430,30 l-12,11 h23z M510,24 l-13,13 h26z" fill="#fff" />
-        <text x={540} y={106} textAnchor="middle" className="svg-small">
+        <text x={540} y={106} textAnchor="middle" className="svg-small" style={{ fontSize: phone ? 22 : undefined }}>
           Himalaya
         </text>
         <path d="M20,78 Q200,30 330,92 T590,118" fill="none" stroke="var(--info)" strokeWidth={3} strokeDasharray="10 7">
@@ -217,7 +217,7 @@ function Winter() {
             <path d="M-20,4 A20,20 0 1 1 8,18" />
             <path d="M12,-4 A12,12 0 1 1 -6,-10" />
           </g>
-          <text y={5} textAnchor="middle" className="svg-label">
+          <text y={phone ? 8 : 5} textAnchor="middle" className="svg-label" style={{ fontSize: phone ? 22 : undefined }}>
             L
           </text>
           {raining &&
@@ -332,7 +332,7 @@ export default function MonsoonMap({ props }: DiagramProps) {
                 />
                 <path d={INDIA_STATES.find((x) => x.name === "Rajasthan")!.d} fill="none" stroke="var(--accent)" strokeWidth={3} />
                 {tag(73.9, 26.6, "Rajasthan")}
-                {step === 0 && tag(75, 7.3, "Kerala")}
+                {step === 0 && tag(75.3, 9.2, "Kerala", "end")}
               </>
             )}
             {view === "branches" && (

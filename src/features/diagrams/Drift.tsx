@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { clamp01, DiagramFrame, lerp, type DiagramProps } from "./Frame";
+import { clamp01, DiagramFrame, lerp, type DiagramProps, usePhone } from "./Frame";
 
 type Land = "A" | "G";
 interface Piece {
@@ -130,6 +130,7 @@ export default function Drift({ props }: DiagramProps) {
   const [t, setT] = useState(typeof props?.at === "number" ? (props.at as number) : 0);
   const [sel, setSel] = useState<Piece | null>(null);
   const [playing, setPlaying] = useState(false);
+  const phone = usePhone();
   const raf = useRef<number>();
 
   useEffect(() => {
@@ -186,23 +187,28 @@ export default function Drift({ props }: DiagramProps) {
     >
       <svg viewBox="0 0 600 350" role="img" aria-label={`World ${ma} million years ago`}>
         <rect width="600" height="350" rx="10" fill="var(--sea)" />
-        <text x="20" y="30" className="svg-label" style={{ fontSize: 15 }}>
+        <text x="20" y="30" className="svg-label" style={{ fontSize: phone ? 22 : 15 }}>
           {ma > 0 ? `${ma} million years ago` : "Today"}
         </text>
         {t < 0.3 && (
-          <text x="40" y="320" className="svg-label" style={{ opacity: 1 - t / 0.3, fontStyle: "italic", fontSize: 14, fill: "var(--info)" }}>
+          <text x="40" y="320" className="svg-label" style={{ opacity: 1 - t / 0.3, fontStyle: "italic", fontSize: phone ? 21 : 14, fill: "var(--info)" }}>
             PANTHALASSA (one super-ocean)
           </text>
         )}
         {t > 0.85 && (
-          <text x="30" y="200" className="svg-label" style={{ opacity: (t - 0.85) / 0.15, fontStyle: "italic", fill: "var(--info)" }}>
-            Pacific (main remnant of Panthalassa)
+          <text
+            x={phone ? 16 : 30}
+            y={phone ? 176 : 200}
+            className="svg-label"
+            style={{ opacity: (t - 0.85) / 0.15, fontStyle: "italic", fill: "var(--info)", fontSize: phone ? 22 : undefined }}
+          >
+            {phone ? "Pacific" : "Pacific (main remnant of Panthalassa)"}
           </text>
         )}
         {tethysOpen > 0.02 && (
           <g opacity={tethysOpen}>
             <ellipse cx={360} cy={tethysY} rx={110} ry={6 + 14 * tethysOpen} fill="var(--tethys)" opacity={0.45} />
-            <text x={360} y={tethysY + 4} textAnchor="middle" className="svg-label" style={{ fill: "var(--tethys)", fontSize: 13 }}>
+            <text x={360} y={tethysY + (phone ? 8 : 4)} textAnchor="middle" className="svg-label" style={{ fill: "var(--tethys)", fontSize: phone ? 22 : 13 }}>
               TETHYS SEA
             </text>
           </g>
@@ -219,7 +225,7 @@ export default function Drift({ props }: DiagramProps) {
                 strokeWidth={on ? 3 : 1.5}
               />
               {(t > 0.8 || on) && (
-                <text textAnchor="middle" dy={4} transform={`rotate(${-r})`} className="svg-small" style={{ fontSize: 10, fontWeight: 700 }}>
+                <text textAnchor="middle" dy={4} transform={`rotate(${-r})`} className="svg-small" style={{ fontSize: phone ? 20 : 10, fontWeight: 700 }}>
                   {p.name}
                 </text>
               )}
@@ -231,23 +237,29 @@ export default function Drift({ props }: DiagramProps) {
             {[-24, -12, 0, 12, 24].map((dx) => (
               <path key={dx} d={`M${dx - 7},0 L${dx},${-12 * himalaya} L${dx + 7},0Z`} fill="#fff" stroke="var(--ink-2)" />
             ))}
-            <text y={-18} textAnchor="middle" className="svg-small" style={{ fontWeight: 700 }}>
+            <text
+              x={phone ? 38 : 0}
+              y={phone ? 0 : -18}
+              textAnchor={phone ? "start" : "middle"}
+              className="svg-small"
+              style={{ fontWeight: 700, fontSize: phone ? 21 : undefined }}
+            >
               Himalaya
             </text>
           </g>
         )}
-        {t > 0.2 && t < 0.75 && (
+        {t > (phone ? 0.3 : 0.2) && t < 0.75 && (
           <>
-            <text x={300} y={40} textAnchor="middle" className="svg-label" style={{ fill: "#4e5c47" }}>
+            <text x={300} y={phone ? 58 : 40} textAnchor="middle" className="svg-label" style={{ fill: "#4e5c47", fontSize: phone ? 21 : undefined }}>
               ANGARALAND / LAURASIA (north)
             </text>
-            <text x={300} y={340} textAnchor="middle" className="svg-label" style={{ fill: "var(--gondwana)" }}>
+            <text x={300} y={340} textAnchor="middle" className="svg-label" style={{ fill: "var(--gondwana)", fontSize: phone ? 21 : undefined }}>
               GONDWANALAND (south)
             </text>
           </>
         )}
         {t < 0.15 && (
-          <text x={300} y={70} textAnchor="middle" className="svg-label" style={{ fontSize: 16, opacity: 1 - t / 0.15 }}>
+          <text x={300} y={70} textAnchor="middle" className="svg-label" style={{ fontSize: phone ? 24 : 16, opacity: 1 - t / 0.15 }}>
             PANGAEA
           </text>
         )}

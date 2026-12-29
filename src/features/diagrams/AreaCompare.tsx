@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { DiagramFrame, Seg, type DiagramProps } from "./Frame";
+import { DiagramFrame, Seg, type DiagramProps, usePhone } from "./Frame";
 
 type Group = "countries" | "states";
 
@@ -25,8 +25,12 @@ const DATA: Record<Group, [string, number][]> = {
 /** How big is 3,42,239 km²? Against countries, against other states, as a share of India. */
 export default function AreaCompare(_: DiagramProps) {
   const [set, setSet] = useState<Group>("countries");
+  const phone = usePhone();
   const rows = DATA[set];
   const max = 4;
+  // names need more room on a phone, so the bars start later and are shorter
+  const bx = phone ? 172 : 140;
+  const bw = phone ? 220 : 290;
   const share = 10.41;
   const r = 52;
   const c = 2 * Math.PI * r;
@@ -55,17 +59,23 @@ export default function AreaCompare(_: DiagramProps) {
         )
       }
     >
-      <svg viewBox="0 0 600 230" role="img" aria-label="Area comparison bars">
+      <svg viewBox={`0 0 600 ${phone ? 268 : 230}`} role="img" aria-label="Area comparison bars">
         {rows.map(([name, v], i) => {
           const y = 14 + i * 34;
           const raj = name === "RAJASTHAN";
           return (
             <g key={name}>
-              <text x={130} y={y + 17} textAnchor="end" className="svg-label" style={{ fontWeight: raj ? 800 : 600 }}>
+              <text
+                x={bx - 10}
+                y={y + (phone ? 20 : 17)}
+                textAnchor="end"
+                className="svg-label"
+                style={{ fontWeight: raj ? 800 : 600, fontSize: phone ? 20 : undefined }}
+              >
                 {name}
               </text>
-              <rect x={140} y={y} width={(v / max) * 290} height={24} rx={6} fill={raj ? "var(--accent)" : "var(--tethys)"} opacity={raj ? 1 : 0.45} />
-              <text x={146 + (v / max) * 290} y={y + 17} className="svg-small">
+              <rect x={bx} y={y} width={(v / max) * bw} height={24} rx={6} fill={raj ? "var(--accent)" : "var(--tethys)"} opacity={raj ? 1 : 0.45} />
+              <text x={bx + 6 + (v / max) * bw} y={y + (phone ? 20 : 17)} className="svg-small" style={{ fontSize: phone ? 20 : undefined }}>
                 {v.toFixed(2)}
               </text>
             </g>
@@ -74,16 +84,21 @@ export default function AreaCompare(_: DiagramProps) {
         <g transform="translate(530,100)">
           <circle r={r} fill="none" stroke="var(--surface-2)" strokeWidth={18} />
           <circle r={r} fill="none" stroke="var(--accent)" strokeWidth={18} strokeDasharray={`${(share / 100) * c} ${c}`} transform="rotate(-90)" />
-          <text y={4} textAnchor="middle" className="svg-label" style={{ fontSize: 15 }}>
+          <text y={4} textAnchor="middle" className="svg-label" style={{ fontSize: phone ? 21 : 15 }}>
             10.41%
           </text>
-          <text y={r + 28} textAnchor="middle" className="svg-small">
-            of India's area
+          <text y={r + (phone ? 34 : 28)} textAnchor="middle" className="svg-small" style={{ fontSize: phone ? 20 : undefined }}>
+            {phone ? "of India" : "of India's area"}
           </text>
         </g>
-        <text x={140} y={226} className="svg-small">
-          lakh km² · Rajasthan = 3,42,239 km² = 1,32,139 sq mi
+        <text x={phone ? 6 : 140} y={phone ? 236 : 226} className="svg-small" style={{ fontSize: phone ? 20 : undefined }}>
+          {phone ? "Bars in lakh km². Rajasthan 3,42,239 km²" : "lakh km² · Rajasthan = 3,42,239 km² = 1,32,139 sq mi"}
         </text>
+        {phone && (
+          <text x={6} y={261} className="svg-small" style={{ fontSize: 20 }}>
+            = 1,32,139 square miles
+          </text>
+        )}
       </svg>
     </DiagramFrame>
   );
