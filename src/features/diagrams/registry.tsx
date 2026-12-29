@@ -42,6 +42,17 @@ import HillFarm from "./HillFarm";
 import AgriMap from "./AgriMap";
 import HerdLab from "./HerdLab";
 import LivestockSort from "./LivestockSort";
+import FarmPairs from "./FarmPairs";
+import CropNeeds from "./CropNeeds";
+import CropPodium from "./CropPodium";
+import FarmTimeline from "./FarmTimeline";
+import GeoOrder from "./GeoOrder";
+import GeoPairs from "./GeoPairs";
+import BorderSort from "./BorderSort";
+import BorderWalk from "./BorderWalk";
+import LocationTimeline from "./LocationTimeline";
+import DesertSort from "./DesertSort";
+import DuneLab from "./DuneLab";
 import PeopleMap from "./PeopleMap";
 import RankLadder from "./RankLadder";
 import HundredPeople from "./HundredPeople";
@@ -214,6 +225,17 @@ const REGISTRY: Record<DiagramId, ComponentType<DiagramProps>> = {
   "agri-map": AgriMap,
   "herd-lab": HerdLab,
   "livestock-sort": LivestockSort,
+  "farm-pairs": FarmPairs,
+  "crop-needs": CropNeeds,
+  "crop-podium": CropPodium,
+  "farm-timeline": FarmTimeline,
+  "geo-order": GeoOrder,
+  "geo-pairs": GeoPairs,
+  "border-sort": BorderSort,
+  "border-walk": BorderWalk,
+  "location-timeline": LocationTimeline,
+  "desert-sort": DesertSort,
+  "dune-lab": DuneLab,
   "people-map": PeopleMap,
   "rank-ladder": RankLadder,
   "hundred-people": HundredPeople,

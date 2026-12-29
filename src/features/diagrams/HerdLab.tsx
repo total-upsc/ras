@@ -8,6 +8,8 @@ const HERD = {
   buffalo: { name: "Buffalo", was: 129.8, now: 136.9, place: "2nd in India. Most in JAIPUR." },
   sheep: { name: "Sheep", was: 90.8, now: 79.0, place: "4th in India. Most in BARMER." },
   camel: { name: "Camel", was: 3.26, now: 2.13, place: "1st in India. Most in JAISALMER. Machines took its work." },
+  donkey: { name: "Donkey", was: 0.81, now: 0.23, place: "1st in India. The BIGGEST fall in percent." },
+  pig: { name: "Pig", was: 2.38, now: 1.55, place: "Most in JAIPUR." },
 } as const;
 type Kind = keyof typeof HERD;
 const KINDS = Object.keys(HERD) as Kind[];
@@ -38,7 +40,7 @@ export default function HerdLab(_: DiagramProps) {
             <strong>
               {h.name} {change > 0 ? "grew" : "fell"} by about {Math.abs(change)}%.
             </strong>{" "}
-            {h.place} {done && `You got ${right} of 5.`}
+            {h.place} {done && `You got ${right} of ${KINDS.length}.`}
           </span>
         ) : (
           <div className="row">

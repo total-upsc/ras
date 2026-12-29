@@ -116,7 +116,7 @@ export default function ExtentMap({ props }: DiagramProps) {
       }
       info={info}
     >
-      <svg viewBox={`-40 -24 ${RAJ_FRAME.width + 80} ${RAJ_FRAME.height + 48}`} role="img" aria-label="Rajasthan with latitude and longitude extent">
+      <svg viewBox={`-40 -34 ${RAJ_FRAME.width + 80} ${RAJ_FRAME.height + 58}`} role="img" aria-label="Rajasthan with latitude and longitude extent">
         {[24, 25, 26, 27, 28, 29, 30].map((lat) => {
           const [, y] = P(70, lat);
           return (

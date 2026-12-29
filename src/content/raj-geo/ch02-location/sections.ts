@@ -28,6 +28,7 @@ export const sections: Section[] = [
           ["Longest state border", "MP 1,600 km", "Shortest state border", "Punjab 89 km"],
         ],
       },
+      { type: "diagram", diagram: "geo-pairs", caption: "Match each number with its meaning.", props: { set: "numbers" } },
     ],
   },
   {
@@ -64,6 +65,7 @@ export const sections: Section[] = [
           "Middle point of Rajasthan: GAGRANA village, Nagaur (satellite, latest). Older books: LAMPOLAI, Nagaur. Either way, Nagaur = 'heart of Rajasthan'.",
         ],
       },
+      { type: "diagram", diagram: "geo-pairs", caption: "Match each place with why it is famous.", props: { set: "points" } },
     ],
   },
   {
@@ -151,6 +153,8 @@ export const sections: Section[] = [
         title: "Fix from your notes",
         text: "'After 1 Nov 1956 Rajasthan became first' - not so. 1956 = present shape, but 2nd. First only on 1 Nov 2000.",
       },
+      { type: "diagram", diagram: "geo-order", caption: "Put countries and districts in order of size.", props: { set: "countries" } },
+      { type: "diagram", diagram: "location-timeline", caption: "Tap the oldest date first." },
     ],
   },
   {
@@ -177,6 +181,7 @@ export const sections: Section[] = [
           "Rajsamand - tilak / water-drop",
         ],
       },
+      { type: "diagram", diagram: "geo-pairs", caption: "Now match the shapes without the map.", props: { set: "shapes" } },
     ],
   },
   {
@@ -212,6 +217,8 @@ export const sections: Section[] = [
         title: "Fix from your notes",
         text: "The Pakistan share is 18%, not 8%.",
       },
+      { type: "diagram", diagram: "border-walk", caption: "Walk round the state. Choose the next border district." },
+      { type: "diagram", diagram: "border-sort", caption: "Send each district to its neighbour.", props: { set: "neighbour" } },
     ],
   },
   {
@@ -246,6 +253,8 @@ export const sections: Section[] = [
         title: "Mangarh hills (Banswara)",
         text: "On the Rajasthan-Gujarat border, claimed by both. 17 Nov 1913: British troops fired on Bhil tribals gathered under GOVIND GURU - the Mangarh massacre, 'Jallianwala of the tribals', 6 years before Jallianwala Bagh (1919).",
       },
+      { type: "diagram", diagram: "geo-order", caption: "Go down the line, then rank the borders.", props: { set: "line" } },
+      { type: "diagram", diagram: "border-sort", caption: "The special cases RAS likes to ask.", props: { set: "special" } },
     ],
   },
 ];

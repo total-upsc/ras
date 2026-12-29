@@ -28,6 +28,7 @@ export const sections: Section[] = [
           ["Bap boulder clay", "Permo-Carboniferous", "Thar: India / Pakistan", "85% / 15%"],
         ],
       },
+      { type: "diagram", diagram: "geo-order", caption: "Land and people do not have the same order.", props: { set: "area" } },
     ],
   },
   {
@@ -102,6 +103,7 @@ export const sections: Section[] = [
           "Particle sizes: clay < silt < sand < gravel < boulder. Wind can lift only up to sand → dunes are SAND; boulders need ice or floods.",
         ],
       },
+      { type: "diagram", diagram: "desert-sort", caption: "Which division does the clue describe?", props: { set: "division" } },
     ],
   },
   {
@@ -130,6 +132,7 @@ export const sections: Section[] = [
         title: "Two different 61-62% figures",
         text: "Desert = 61.11% of RAJASTHAN's area. Rajasthan = ~62% of INDIA's Thar. Read which whole the question means.",
       },
+      { type: "diagram", diagram: "geo-order", caption: "Which came first?", props: { set: "rocks" } },
     ],
   },
   {
@@ -166,6 +169,7 @@ export const sections: Section[] = [
           "'Rathi' is the cow breed of the dry north-west (Bikaner-Ganganagar) - not the name of the desert.",
         ],
       },
+      { type: "diagram", diagram: "desert-sort", caption: "Real desert or half-dry belt?", props: { set: "dry" } },
     ],
   },
   {
@@ -214,6 +218,8 @@ export const sections: Section[] = [
         title: "Suratgarh is in Sri Ganganagar",
         text: "Your page 9 says 'Bikaner (Suratgarh)'. Suratgarh is in SRI GANGANAGAR district.",
       },
+      { type: "diagram", diagram: "dune-lab", caption: "Choose the wind and the ground. Build all seven." },
+      { type: "diagram", diagram: "desert-sort", caption: "How does each dune lie to the wind?", props: { set: "wind" } },
     ],
   },
   {
@@ -261,6 +267,7 @@ export const sections: Section[] = [
         ],
       },
       { type: "callout", tone: "fix", title: "Spelling", text: "Fluoride / fluorosis (not 'flouraside / florosis')." },
+      { type: "diagram", diagram: "desert-sort", caption: "Which part of the belt does the clue belong to?", props: { set: "belt" } },
     ],
   },
   {
@@ -296,6 +303,7 @@ export const sections: Section[] = [
         ],
       },
       { type: "callout", tone: "fix", title: "Bolson, not Balsan", text: "The word for a hill-closed desert basin is BOLSON (example Sambhar)." },
+      { type: "diagram", diagram: "geo-pairs", caption: "Match each desert word with its meaning.", props: { set: "words" } },
     ],
   },
   {
@@ -328,6 +336,7 @@ export const sections: Section[] = [
         title: "Two corrections",
         text: "Pangaea was fully joined in the Permian and began breaking up only in the Jurassic, so 'Pangaea split in the Carboniferous' is wrong. 'Ruby mica' is not a Tethys proof - mica comes from old Aravalli rocks (Bhilwara).",
       },
+      { type: "diagram", diagram: "geo-pairs", caption: "Match each place with why it is famous.", props: { set: "places" } },
     ],
   },
   {
@@ -355,6 +364,7 @@ export const sections: Section[] = [
         title: "Model answer (50 words)",
         text: "The Thar (61.11% of Rajasthan) is a resource zone, not a waste land: India's best solar-wind potential, oil and gas of Barmer-Jaisalmer, salt lakes, the Pokaran test range and army firing ranges, the most diverse desert ecosystem, large livestock wealth and a strong desert-tourism economy.",
       },
+      { type: "diagram", diagram: "geo-pairs", caption: "Festivals, plants, birds and more.", props: { set: "life" } },
     ],
   },
 ];

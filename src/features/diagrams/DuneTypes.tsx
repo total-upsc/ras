@@ -1,7 +1,7 @@
 import { useState, type ReactNode } from "react";
 import { DiagramFrame, Seg, type DiagramProps } from "./Frame";
 
-type DuneId = "barkhan" | "transverse" | "linear" | "parabolic" | "seif" | "star" | "coppice" | "network" | "barrier";
+export type DuneId = "barkhan" | "transverse" | "linear" | "parabolic" | "seif" | "star" | "coppice" | "network" | "barrier";
 type Wind = "right" | "parallel" | "other";
 
 interface Dune {
@@ -62,7 +62,7 @@ const SAND = "#e3b765";
 const EDGE = "#a87a2c";
 const bush = (x: number, y: number) => <circle key={`${x}-${y}`} cx={x} cy={y} r={5} fill="#4f8a3c" />;
 
-function Shape({ id }: { id: DuneId }): ReactNode {
+export function Shape({ id }: { id: DuneId }): ReactNode {
   const s = { fill: SAND, stroke: EDGE, strokeWidth: 1.2 };
   switch (id) {
     case "barkhan":

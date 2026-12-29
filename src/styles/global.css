@@ -401,6 +401,22 @@ table.data th {
 .table-wrap {
   overflow-x: auto;
 }
+@media (max-width: 480px) {
+  table.data {
+    font-size: 0.84rem;
+  }
+  table.data th,
+  table.data td {
+    padding: 7px 4px;
+  }
+  table.data tr > :first-child {
+    padding-left: 8px;
+  }
+  table.data th {
+    font-size: 0.72rem;
+    letter-spacing: 0;
+  }
+}
 
 .sync-dot {
   width: 9px;
