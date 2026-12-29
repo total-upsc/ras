@@ -60,7 +60,10 @@ import TribeMap from "./TribeMap";
 import TribeSort from "./TribeSort";
 import IndustryShare from "./IndustryShare";
 import WeightLab from "./WeightLab";
+import DecadeGrowth from "./DecadeGrowth";
 import FactoryMap from "./FactoryMap";
+import IndustryPairs from "./IndustryPairs";
+import SizeLab from "./SizeLab";
 import FactorySort from "./FactorySort";
 import IndustryTimeline from "./IndustryTimeline";
 import CountFigure from "./CountFigure";
@@ -246,6 +249,9 @@ const REGISTRY: Record<DiagramId, ComponentType<DiagramProps>> = {
   "factory-map": FactoryMap,
   "factory-sort": FactorySort,
   "industry-timeline": IndustryTimeline,
+  "industry-pairs": IndustryPairs,
+  "size-lab": SizeLab,
+  "decade-growth": DecadeGrowth,
   "count-figure": CountFigure,
   "figure-picture": FigurePicture,
   "pattern-lab": PatternLab,

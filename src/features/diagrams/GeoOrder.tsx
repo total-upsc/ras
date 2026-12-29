@@ -116,6 +116,61 @@ const SETS: Record<string, OrderSet> = {
       ["The Thar as a desert", "from 26 lakh years"],
     ],
   },
+  exports: {
+    label: "Exports",
+    ask: "Biggest export first (2024-25)",
+    items: [
+      ["Engineering goods", "19,849 crore"],
+      ["Gems and jewellery", "17,568 crore"],
+      ["Metal", "3rd in the list"],
+      ["Textiles", "9,701 crore"],
+      ["Handicrafts", "8,444 crore"],
+    ],
+  },
+  parts: {
+    label: "Industry",
+    ask: "Biggest part of industry first",
+    items: [
+      ["Manufacturing", "40.5%"],
+      ["Construction", "35.0%"],
+      ["Mining", "12.4%"],
+      ["Power, gas, water", "12.0%"],
+    ],
+  },
+  towns: {
+    label: "Town share",
+    ask: "Most people in TOWNS first, by share",
+    items: [
+      ["Kota", "60.3%"],
+      ["Jaipur", "52.4%"],
+      ["Ajmer", "40.1%"],
+      ["Jodhpur", "34.3%"],
+      ["Bikaner", "33.9%"],
+    ],
+  },
+  tribes: {
+    label: "Tribes",
+    ask: "Largest tribe first",
+    items: [
+      ["Meena", "47.0%"],
+      ["Bhil", "44.4%"],
+      ["Garasia", "3.4%"],
+      ["Sahariya", "1.2%"],
+      ["Damor", "1.0%"],
+      ["Kathodi", "0.05%"],
+    ],
+  },
+  faiths: {
+    label: "Religions",
+    ask: "Most people first",
+    items: [
+      ["Hindu", "88.49%"],
+      ["Muslim", "9.07%"],
+      ["Sikh", "1.27%"],
+      ["Jain", "0.91%"],
+      ["Christian", "0.14%"],
+    ],
+  },
   belt: {
     label: "Bangar belt",
     ask: "Go from south to north",
@@ -130,6 +185,8 @@ const SETS: Record<string, OrderSet> = {
 const GROUPS = [
   ["states", "pakistan", "line", "countries", "districts"],
   ["area", "people", "rain", "grains", "rocks", "belt"],
+  ["exports", "parts"],
+  ["towns", "tribes", "faiths"],
 ];
 
 /** Tap the names in the right order; each right tap shows its number. */
