@@ -62,21 +62,31 @@ export default function TestHome() {
       {SUBJECTS.some((s) => s.mocks) && (
         <section className="card stack">
           <h3>Ready papers</h3>
-          {SUBJECTS.flatMap((s) => (s.mocks ?? []).map((m) => ({ s, m }))).map(({ s, m }) => (
-            <div key={m.id} className="row">
-              <div>
-                <strong>
-                  {s.title}: {m.title}
-                </strong>
-                <div className="faint">
-                  {m.questionIds.length} questions · {Math.ceil((m.questionIds.length * SECONDS_PER_QUESTION) / 60)} min · {m.note}
-                </div>
+          <p className="muted" style={{ margin: 0 }}>
+            Tap a subject to see its papers.
+          </p>
+          {SUBJECTS.filter((s) => s.mocks?.length).map((s) => (
+            <details key={s.id} className="paper-group">
+              <summary>
+                <strong>{s.title}</strong> <span className="faint">{s.mocks!.length} papers</span>
+              </summary>
+              <div className="stack" style={{ marginTop: 12 }}>
+                {s.mocks!.map((m) => (
+                  <div key={m.id} className="row">
+                    <div>
+                      <strong>{m.title}</strong>
+                      <div className="faint">
+                        {m.questionIds.length} questions · {Math.ceil((m.questionIds.length * SECONDS_PER_QUESTION) / 60)} min · {m.note}
+                      </div>
+                    </div>
+                    <span className="spacer" />
+                    <button type="button" className="btn small primary" onClick={() => startPaper(`${s.short}: ${m.title}`, m.questionIds)}>
+                      Start
+                    </button>
+                  </div>
+                ))}
               </div>
-              <span className="spacer" />
-              <button type="button" className="btn small primary" onClick={() => startPaper(`${s.short}: ${m.title}`, m.questionIds)}>
-                Start
-              </button>
-            </div>
+            </details>
           ))}
         </section>
       )}

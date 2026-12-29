@@ -15,6 +15,7 @@ import { ch14 } from "./ch14-agriculture";
 import { ch15 } from "./ch15-industry";
 import { ch16 } from "./ch16-energy";
 import { ch17 } from "./ch17-tourism";
+import { EARLY, FULL } from "./papers";
 
 // Add the next chapter here (folder ch02-..., same shape as ch01-origin).
 export const rajGeo: Subject = {
@@ -23,9 +24,11 @@ export const rajGeo: Subject = {
   short: "Raj Geo",
   chapters: [ch01, ch02, ch03, ch04, ch05, ch07, ch08, ch09, ch10, ch11, ch12, ch13, ch14, ch15, ch16, ch17],
   mocks: [
+    ...FULL,
+    ...EARLY,
     {
       id: "rg11-m1",
-      title: "Minerals mock",
+      title: "Ch 11 · Minerals mock",
       note: "15 themes from real RAS papers, 2013 to 2026",
       questionIds: [
         "rg11-q006",
@@ -52,7 +55,7 @@ export const rajGeo: Subject = {
     },
     {
       id: "rg12-m1",
-      title: "Vegetation mock",
+      title: "Ch 12 · Vegetation mock",
       note: "20 questions, some on themes from real RAS papers",
       questionIds: [
         "rg12-q001",
@@ -79,7 +82,7 @@ export const rajGeo: Subject = {
     },
     {
       id: "rg13-m1",
-      title: "Wildlife mock",
+      title: "Ch 13 · Wildlife mock",
       note: "20 questions, 6 on themes from real RAS papers",
       questionIds: [
         "rg13-q002",
@@ -106,7 +109,7 @@ export const rajGeo: Subject = {
     },
     {
       id: "rg14-m1",
-      title: "Agriculture mock",
+      title: "Ch 14 · Agriculture mock",
       note: "20 questions, 8 on themes from real RAS papers",
       questionIds: [
         "rg14-q001",
@@ -133,7 +136,7 @@ export const rajGeo: Subject = {
     },
     {
       id: "rg14-m2",
-      title: "Same facts, new questions",
+      title: "Ch 14 · Same facts, new questions",
       note: "25 agriculture questions, each fact asked in another way",
       questionIds: [
         "rg14-q070",
@@ -165,7 +168,7 @@ export const rajGeo: Subject = {
     },
     {
       id: "rg14-m3",
-      title: "Agriculture full test",
+      title: "Ch 14 · Agriculture full test",
       note: "50 questions of Prelims level on the whole chapter",
       questionIds: [
         "rg14-q124",
@@ -222,7 +225,7 @@ export const rajGeo: Subject = {
     },
     {
       id: "rg15-m1",
-      title: "Industry and population mock",
+      title: "Ch 15 · Industry and population mock",
       note: "20 questions, 10 on themes from real RAS papers",
       questionIds: [
         "rg15-q001",
@@ -249,7 +252,7 @@ export const rajGeo: Subject = {
     },
     {
       id: "rg15-m2",
-      title: "Same facts, new questions: industry and people",
+      title: "Ch 15 · Same facts, new questions: industry and people",
       note: "25 questions asked in other ways",
       questionIds: [
         "rg15-q081",
@@ -281,7 +284,7 @@ export const rajGeo: Subject = {
     },
     {
       id: "rg15-m3",
-      title: "Industry and population full test",
+      title: "Ch 15 · Industry and population full test",
       note: "50 questions from the whole chapter",
       questionIds: [
         "rg15-q107",
@@ -338,7 +341,7 @@ export const rajGeo: Subject = {
     },
     {
       id: "rg16-m1",
-      title: "Energy mock",
+      title: "Ch 16 · Energy mock",
       note: "20 questions, 8 on themes from real RAS papers",
       questionIds: [
         "rg16-q039",
@@ -365,7 +368,7 @@ export const rajGeo: Subject = {
     },
     {
       id: "rg16-m2",
-      title: "Energy full test",
+      title: "Ch 16 · Energy full test",
       note: "50 questions of Prelims level on the whole chapter",
       questionIds: [
         "rg16-q017",
@@ -422,7 +425,7 @@ export const rajGeo: Subject = {
     },
     {
       id: "rg17-m1",
-      title: "Tourism and UNESCO mock",
+      title: "Ch 17 · Tourism and UNESCO mock",
       note: "20 questions, 3 on themes from real RAS papers",
       questionIds: [
         "rg17-q029",
@@ -449,7 +452,7 @@ export const rajGeo: Subject = {
     },
     {
       id: "rg17-m2",
-      title: "Tourism and UNESCO full test",
+      title: "Ch 17 · Tourism and UNESCO full test",
       note: "50 questions of Prelims level on the whole chapter",
       questionIds: [
         "rg17-q055",
