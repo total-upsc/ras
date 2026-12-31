@@ -579,6 +579,79 @@
      "timeMs": 16696
     }
    ]
+  },
+  {
+   "id": "74c6e15d-45aa-4ed6-a04c-8f528fc60a97",
+   "chapterIds": [
+    "raj-geo/ch14"
+   ],
+   "title": "Raj Geo Ch 14 · Exam",
+   "mode": "exam",
+   "startedAt": "2026-12-31T06:07:22.226Z",
+   "finishedAt": "2026-12-31T06:10:16.988Z",
+   "device": "Windows-4soa",
+   "responses": [
+    {
+     "questionId": "rg14-q024",
+     "chosen": 2,
+     "answer": 2,
+     "timeMs": 37514
+    },
+    {
+     "questionId": "rg14-q040",
+     "chosen": 2,
+     "answer": 2,
+     "timeMs": 15599
+    },
+    {
+     "questionId": "rg14-q122",
+     "chosen": 0,
+     "answer": 0,
+     "timeMs": 13063
+    },
+    {
+     "questionId": "rg14-q048",
+     "chosen": null,
+     "answer": 2,
+     "timeMs": 9461
+    },
+    {
+     "questionId": "rg14-q069",
+     "chosen": 1,
+     "answer": 1,
+     "timeMs": 16460
+    },
+    {
+     "questionId": "rg14-q114",
+     "chosen": 0,
+     "answer": 0,
+     "timeMs": 9213
+    },
+    {
+     "questionId": "rg14-q043",
+     "chosen": null,
+     "answer": 3,
+     "timeMs": 6981
+    },
+    {
+     "questionId": "rg14-q003",
+     "chosen": 3,
+     "answer": 3,
+     "timeMs": 40154
+    },
+    {
+     "questionId": "rg14-q075",
+     "chosen": 3,
+     "answer": 3,
+     "timeMs": 18871
+    },
+    {
+     "questionId": "rg14-q118",
+     "chosen": null,
+     "answer": 0,
+     "timeMs": 7444
+    }
+   ]
   }
  ]
 }
